@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "repoType": "cli",
+  "mode": "baseline",
+  "baselineCommit": null,
+  "reviewedHead": "5e2d5cecfdf3f959419d3ce79f1369033089b01d",
+  "references": [
+    {
+      "repo": "fivetaku/oheasy",
+      "commit": "c87ef6cdcf87050cea0ef27891b626d3a0a5f5c1",
+      "inspected": [
+        "bin/oheasy",
+        "bin/oheasy_core.py",
+        "bin/pickle_api.py",
+        "hooks/register.tsx",
+        "hooks/pane.test.tsx",
+        "skills/oheasy/SKILL.md",
+        "skills/oheasy/references/prompting.md",
+        "skills/oheasy/references/protocol.md",
+        "setup/setup.sh",
+        "README.ko.md",
+        "DISCLAIMER.md",
+        "CHANGELOG.md"
+      ],
+      "adopted": [
+        "Interview before the send: fill the slots from context and ask only what changes the result (skills/oheasy/SKILL.md). Reason: the same workflow fits any delegate.",
+        "One JSON line for each command. Reason: the caller is an agent.",
+        "Replies are untrusted data. Reason: a reply can hold instructions."
+      ],
+      "rejected": [
+        "State inferred from a quiet period and from sentence endings (bin/oheasy_core.py, wait and still_working). Reason: with a fake loopback server it gave timeout with a reply in the ledger after 400 lines, and input_required after an answered card.",
+        "The approval rule kept in the skill document only. Reason: prose does not stop a relay.",
+        "Calls to the private backend of a hosted service. Reason: the terms of that service forbid such access, so this repository holds no such code.",
+        "A first-run script that adds a hook to the user settings without a question (setup/setup.sh). Reason: a tool must not change settings silently."
+      ]
+    },
+    {
+      "repo": "coder/agentapi",
+      "commit": "7c468d5b25ec9d3d76c41313cf4e08904ff5968d",
+      "inspected": [
+        "README.md",
+        "lib/screentracker/pty_conversation.go",
+        "lib/httpapi/events.go",
+        "lib/httpapi/models.go"
+      ],
+      "adopted": [
+        "A small fixed set of status values that the caller reads. Reason: the caller needs a state, not a transcript."
+      ],
+      "rejected": [
+        "Status from the stability of terminal screen snapshots. Reason: it is a guess of the same kind as a silence timer.",
+        "A long-running HTTP server in front of the agent. Reason: a foreground command with a ledger is enough here, and the README marks the project as deprecated."
+      ]
+    },
+    {
+      "repo": "a2aproject/A2A",
+      "commit": "33e0c1a62d5d660673b98b73e6ec81ddd73e287d",
+      "inspected": [
+        "specification/a2a.proto",
+        "docs/specification.md"
+      ],
+      "adopted": [
+        "The TaskState names working, input-required, failed, canceled and rejected. Reason: a shared vocabulary.",
+        "A task in a terminal state takes no more messages. Reason: it prevents a second send."
+      ],
+      "rejected": [
+        "The name completed for a report of the delegate. Reason: a report is a claim until a check of the principal passes.",
+        "The protocol as the transport. Reason: the delegates are plain commands, not A2A servers."
+      ]
+    }
+  ],
+  "reproducibility": {
+    "prerequisites": [
+      "macOS or Linux",
+      "Python 3.9 or later",
+      "git"
+    ],
+    "install": {
+      "command": "git clone https://github.com/grow1023/mandate.git && cd mandate && bin/mandate --version",
+      "status": "unverified",
+      "evidence": "",
+      "reason": "The clone was run from the local repository before the first push. The clone from GitHub can run only after the publish."
+    },
+    "test": {
+      "command": "python3 -m unittest discover -s tests && python3 tests/check_guards.py",
+      "status": "verified",
+      "evidence": "56 tests OK with Python 3.9.6 and Python 3.13.7 on macOS. The guard check gave exit 0 with 41 of 41 guards caught. gates/verify_mandate.sh gave exit 0.",
+      "reason": ""
+    }
+  },
+  "ci": {
+    "workflows": [
+      ".github/workflows/codeql.yml",
+      ".github/workflows/test.yml"
+    ],
+    "remote": "unverified",
+    "runUrl": "",
+    "runSha": ""
+  },
+  "license": {
+    "status": "present",
+    "file": "LICENSE",
+    "attribution": []
+  },
+  "privacy": {
+    "gaps": []
+  },
+  "diffReview": null,
+  "readiness": {
+    "verified": [
+      "reproducibility.test"
+    ],
+    "unverified": [
+      "ci",
+      "reproducibility.install",
+      "linux",
+      "a person who types mandate approve in a real terminal window",
+      "the skill in an interactive Claude Code session from the first step to the last",
+      "delegates other than the Claude Code CLI"
+    ],
+    "blocked": []
+  }
+}

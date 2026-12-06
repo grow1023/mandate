@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "profile": "public-full",
+  "intent": {
+    "visibility": "private",
+    "images": "required",
+    "languages": [
+      "en",
+      "ko",
+      "ja",
+      "zh"
+    ],
+    "release": "not_requested",
+    "description": "Hand one task to another agent program and get back a state you can trust: declared by the delegate, checked by you, approved by a person where the mandate says so.",
+    "homepage": "",
+    "topics": [
+      "a2a",
+      "agents",
+      "claude-code",
+      "cli",
+      "delegation",
+      "human-in-the-loop",
+      "ledger",
+      "python"
+    ]
+  },
+  "approvals": {
+    "images": true,
+    "publish": false,
+    "release": false
+  },
+  "local": {
+    "artifacts": "pending",
+    "version": "pending"
+  },
+  "remote": {
+    "push": "pending",
+    "metadata": "pending",
+    "tag": "not_requested",
+    "release": "not_requested",
+    "verification": "pending"
+  },
+  "result": "incomplete"
+}
