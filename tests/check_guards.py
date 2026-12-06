@@ -37,7 +37,7 @@ def main():
     with open(os.path.join(ROOT, "tests", "guards.json"), encoding="utf-8") as f:
         guards = json.load(f)
     with tempfile.TemporaryDirectory(prefix="mandate-guards-") as tmp:
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=6) as pool:
             results = list(pool.map(check, [(tmp, n, g) for n, g in enumerate(guards)]))
     missed = [[name, why] for name, why in results if why]
     print(json.dumps({"ok": not missed, "guards": len(guards), "caught": len(guards) - len(missed), "missed": missed}))

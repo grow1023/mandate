@@ -1,6 +1,6 @@
 # mandate
 
-Hand one task to another agent program. Get back a state you can trust: declared by the delegate, checked by you, approved by a person.
+Hand one task to another agent program. Get back a state you can trust: declared by the delegate, checked by you, approved by a person where the mandate says so.
 
 **English** | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
@@ -18,7 +18,7 @@ Hand one task to another agent program. Get back a state you can trust: declared
 
 ## Quick start
 
-macOS or Linux, Python 3.9 or later, and one agent program that reads a prompt on stdin and prints its answer. The example uses the Claude Code CLI (checked with version 2.1.337). The agent program has its own cost. Type the commands in a shell. The tests were run on macOS only.
+macOS or Linux, Python 3.9 or later (run with 3.9.6 and 3.13.7), and one agent program that reads a prompt on stdin and prints its answer. The example uses the Claude Code CLI (checked with version 2.1.337). The agent program has its own cost. Type the commands in a shell. The tests were run on macOS only.
 
 ```text
 git clone https://github.com/grow1023/mandate.git && cd mandate
@@ -78,7 +78,7 @@ Put "payment" in needs_approval. The delegate must stop and ask before it pays. 
 
 - The ledger keeps each mandate, each full reply and each answer as plain text in ~/.mandate (or MANDATE_HOME), with modes 0700 and 0600. mandate itself sends nothing over the network. The agent program that you register sends the instruction to its own service.
 
-- The risk lint matches keywords in Korean and English and misses paraphrases. The rule that holds when it misses a word is in the instruction: an action that cannot be undone is forbidden unless needs_approval names it. That rule depends on a delegate that follows its instruction.
+- A mandate without a needs_approval list has no human step. The risk lint asks for a red line when the task text holds a risk word. It matches keywords in Korean and English and misses paraphrases. The rule that holds when it misses a word is in the instruction: an action that cannot be undone is forbidden unless needs_approval names it. That rule depends on a delegate that follows its instruction.
 
 - No panel, no background service, and no adapter for a hosted assistant. An agent is any command that reads the instruction on stdin and prints the reply. Each run starts that command one time, and its cost is yours.
 
@@ -86,9 +86,9 @@ Put "payment" in needs_approval. The delegate must stop and ask before it pays. 
 
 - **Execution verified**: 56 tests pass with Python 3.9.6 and Python 3.13.7 on macOS.
 - **Execution verified**: Each of 41 guards was switched off in a copy of the code, and each time a named test failed. Run python3 tests/check_guards.py to repeat this.
-- **Execution verified**: Three flows ran with the Claude Code CLI as the delegate: question and answer, file and checks, and a gated task in which the answer and the approval of an agent were refused.
+- **Execution verified**: Three flows ran with the Claude Code CLI as the delegate: question and answer, file and checks, and a gated task in which the answer and the approval of an agent were refused. The quick start above also ran from a fresh clone.
 - **Documented**: One independent review and two reviews through mandate itself ran before the release. The fixed items have tests. The open items are listed as known limits.
-- **Documented**: Not verified: Linux, a person who types mandate approve in a real terminal window, delegates other than the Claude Code CLI, and the Japanese and Chinese text by a native reader.
+- **Documented**: Not verified: Linux, a person who types mandate approve in a real terminal window, delegates other than the Claude Code CLI, the skill in an interactive Claude Code session from the first step to the last, and the Japanese and Chinese text by a native reader.
 
 ## Next steps
 
@@ -118,8 +118,8 @@ Read docs/DESIGN.md for the state machine, the report block, and the limits of t
 - `ev-ledger`: `mandate/ledger.py`, L61–L106 (Execution verified)
 - `ev-tests`: `tests/test_mandate.py`, L1–L5 (Execution verified)
 - `ev-guards`: `tests/check_guards.py`, L2–L7 (Execution verified)
-- `ev-verification`: `docs/VERIFICATION.md`, L10–L29 (Execution verified)
-- `ev-not-verified`: `docs/VERIFICATION.md`, L35–L41 (Documented)
+- `ev-verification`: `docs/VERIFICATION.md`, L10–L30 (Execution verified)
+- `ev-not-verified`: `docs/VERIFICATION.md`, L36–L42 (Documented)
 - `ev-skill`: `skills/mandate/SKILL.md`, L6–L17 (Documented)
 - `ev-version`: `mandate/__init__.py`, L2–L2 (Source inspected)
 - `ev-license`: `LICENSE`, L1–L3 (Source inspected)

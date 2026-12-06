@@ -1,4 +1,7 @@
-.PHONY: test guards
+.PHONY: test guards gate
+
+gate: ## the master gate: tests, guards, leak scan
+	bash gates/verify_mandate.sh .
 
 test: ## run the tests
 	python3 -m unittest discover -s tests

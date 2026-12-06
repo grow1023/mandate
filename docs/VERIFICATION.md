@@ -17,7 +17,7 @@ What was run before the first release on 2026-12-06, and what was not.
 
 ## Real runs with an agent program
 
-The delegate was `claude -p --safe-mode --model haiku`, without tools unless the table says so. The first three flows ran two times: before and after the review fixes.
+The delegate was `claude -p --safe-mode --model haiku --tools "" --no-session-persistence`, without tools unless the table says so. The first three flows ran two times: before and after the review fixes.
 
 | Flow | Steps | Expected | Observed |
 |---|---|---|---|
@@ -26,6 +26,7 @@ The delegate was `claude -p --safe-mode --model haiku`, without tools unless the
 | Gated task | a mandate with `needs_approval: payment`, then `answer` and `approve` from an agent shell | both commands are refused and the state stays `input-required` | as expected. Both commands gave exit 2 |
 | Global settings | the same text task without `--safe-mode`, so the delegate follows the settings of the machine | `claimed`, also with footer text after the block | `claimed` |
 | Review through mandate | a delegate with read-only tools (model sonnet) reviewed this package, two times | `claimed` with a list of defects | `claimed` both times, with 16 and 8 items |
+| Quick start | the five commands of the README, from a fresh clone | the tests pass and the last command prints `claimed` | `claimed` with the evidence key `lines` |
 | Skill load | `claude -p --plugin-dir .` was asked for its skills | the skill of this repository is in the answer | it named `mandate:mandate` |
 
 ## Reviews

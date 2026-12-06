@@ -11,10 +11,10 @@
     "version": "0.1.0",
     "license": "MIT",
     "summary": {
-      "en": "Hand one task to another agent program. Get back a state you can trust: declared by the delegate, checked by you, approved by a person.",
-      "ko": "다른 에이전트에게 일 하나를 맡기고 믿을 수 있는 상태를 돌려받습니다. 상태는 상대가 밝히고, 결과는 내가 검사하고, 위험한 행동은 사람이 승인합니다.",
-      "ja": "別のエージェントにタスクを一つ任せ、信頼できる状態を受け取ります。状態は相手が申告し、結果は自分で確認し、危険な操作は人間が承認します。",
-      "zh": "把一项任务交给另一个代理程序，得到可以信任的状态：对方声明状态，你检查结果，危险操作由人批准。"
+      "en": "Hand one task to another agent program. Get back a state you can trust: declared by the delegate, checked by you, approved by a person where the mandate says so.",
+      "ko": "다른 에이전트에게 일 하나를 맡기고 믿을 수 있는 상태를 돌려받습니다. 상태는 상대가 밝히고, 결과는 내가 검사하고, 위임장에 적은 행동은 사람이 승인합니다.",
+      "ja": "別のエージェントにタスクを一つ任せ、信頼できる状態を受け取ります。状態は相手が申告し、結果は自分で確認し、マンデートに書いた操作は人間が承認します。",
+      "zh": "把一项任务交给另一个智能体程序，得到可以信任的状态：对方声明状态，你检查结果，委托书写明的操作由人批准。"
     }
   },
   "evidence": [
@@ -194,7 +194,7 @@
       "path": "docs/VERIFICATION.md",
       "lines": [
         10,
-        29
+        30
       ],
       "status": "execution-verified"
     },
@@ -202,8 +202,8 @@
       "id": "ev-not-verified",
       "path": "docs/VERIFICATION.md",
       "lines": [
-        35,
-        41
+        36,
+        42
       ],
       "status": "documented"
     },
@@ -246,9 +246,9 @@
       },
       "body": {
         "en": "Each instruction carries a random code. The reply must hold exactly one report block with that code and one of four status words. No block, two blocks, or \"not completed\": the state is unknown. Nothing is guessed from silence.",
-        "ko": "지시문마다 임의 코드를 넣습니다. 답에는 그 코드와 네 가지 상태 낱말 중 하나를 담은 보고 블록이 하나 있어야 합니다. 블록이 없거나 둘이면 상태는 unknown입니다. 침묵으로 추측하지 않습니다.",
-        "ja": "指示ごとにランダムなコードを入れます。返信には、そのコードと4つの状態語の1つを含むレポートブロックが1つ必要です。ブロックがない、または2つある場合、状態は unknown です。沈黙から推測しません。",
-        "zh": "每条指令都带有随机代码。回复中必须有一个报告块，包含该代码和四个状态词之一。没有报告块或有两个时，状态为 unknown。不根据沉默来猜测。"
+        "ko": "지시문마다 무작위 코드를 넣습니다. 답에는 그 코드와 네 가지 상태 낱말 중 하나를 담은 보고 블록이 정확히 하나 있어야 합니다. 블록이 없거나 둘이거나 \"not completed\"라고 적으면 상태는 unknown입니다. 침묵으로 추측하지 않습니다.",
+        "ja": "指示ごとにランダムなコードを入れます。返信には、そのコードと4つの状態語の1つを含むレポートブロックがちょうど1つ必要です。ブロックがない、2つある、または「not completed」と書いた場合、状態は unknown です。沈黙から推測しません。",
+        "zh": "每条指令都带有随机代码。回复中必须恰好有一个报告块，包含该代码和四个状态词之一。没有报告块、有两个，或写成“not completed”时，状态为 unknown。不根据沉默来猜测。"
       },
       "evidence": [
         "ev-parse",
@@ -267,8 +267,8 @@
       "body": {
         "en": "The mandate names the actions that need approval, such as a payment. Then the answer command refuses an agent, and the approve command needs a terminal and a confirmation code. This stops relay. It is not a security boundary.",
         "ko": "위임장에 승인이 필요한 행동(예: 결제)을 적습니다. 그러면 answer 명령은 에이전트를 거부하고, approve 명령은 터미널과 확인 코드를 요구합니다. 승인을 대신 전달하는 일을 막는 장치이며, 보안 경계는 아닙니다.",
-        "ja": "マンデートに承認が必要な操作(例: 支払い)を書きます。すると answer コマンドはエージェントを拒否し、approve コマンドは端末と確認コードを要求します。承認の中継を止める仕組みで、セキュリティ境界ではありません。",
-        "zh": "委托书中写明需要批准的操作（如付款）。此时 answer 命令会拒绝代理，approve 命令需要终端和确认码。它用来阻止转达批准，不是安全边界。"
+        "ja": "マンデートに承認が必要な操作（例：支払い）を書きます。すると answer コマンドはエージェントを拒否し、approve コマンドは端末と確認コードを要求します。承認の中継を止める仕組みで、セキュリティ境界ではありません。",
+        "zh": "委托书中写明需要批准的操作（如付款）。这时 answer 命令会拒绝智能体，approve 命令需要终端和确认码。它用来阻止转达批准，不是安全边界。"
       },
       "evidence": [
         "ev-gate-code",
@@ -281,13 +281,13 @@
       "title": {
         "en": "A claim is not a result",
         "ko": "주장은 결과가 아닙니다",
-        "ja": "主張は結果ではありません",
-        "zh": "声明不等于结果"
+        "ja": "主張は結果ではない",
+        "zh": "宣称不等于结果"
       },
       "body": {
         "en": "A \"completed\" report gives the state claimed. Only mandate verify, with your own shell checks, gives the state verified. A mandate without checks cannot be verified.",
         "ko": "\"완료\" 보고를 받으면 상태는 claimed입니다. 내가 적은 셸 검사가 통과한 mandate verify만 상태를 verified로 바꿉니다. 검사가 없는 위임장은 verified가 될 수 없습니다.",
-        "ja": "「完了」の報告で状態は claimed になります。自分で書いたシェルチェックが通った mandate verify だけが、状態を verified にします。チェックのないマンデートは verified になりません。",
+        "ja": "「完了」の報告で状態は claimed になります。あなたが書いたシェルチェックが通った mandate verify だけが、状態を verified にします。チェックのないマンデートは verified になりません。",
         "zh": "收到“已完成”的报告后，状态是 claimed。只有你自己的 shell 检查通过的 mandate verify 才会把状态变为 verified。没有检查的委托书无法变为 verified。"
       },
       "evidence": [
@@ -306,14 +306,14 @@
       "bin/mandate run first-task --to reader"
     ],
     "prerequisites": {
-      "en": "macOS or Linux, Python 3.9 or later, and one agent program that reads a prompt on stdin and prints its answer. The example uses the Claude Code CLI (checked with version 2.1.337). The agent program has its own cost. Type the commands in a shell. The tests were run on macOS only.",
-      "ko": "macOS 또는 Linux, Python 3.9 이상, 그리고 표준 입력으로 지시를 받아 답을 출력하는 에이전트 프로그램 하나가 필요합니다. 예시는 Claude Code CLI(2.1.337 버전에서 확인)를 씁니다. 에이전트 프로그램의 사용 비용은 따로 듭니다. 명령은 셸에 입력합니다. 시험은 macOS에서만 실행했습니다.",
-      "ja": "macOS または Linux、Python 3.9 以上、そして標準入力で指示を受け取り答えを出力するエージェントプログラムが1つ必要です。例では Claude Code CLI(バージョン 2.1.337 で確認)を使います。エージェントプログラムの利用料金は別にかかります。コマンドはシェルに入力します。テストは macOS でのみ実行しました。",
-      "zh": "需要 macOS 或 Linux、Python 3.9 及以上版本，以及一个从标准输入读取指令并输出回答的代理程序。示例使用 Claude Code CLI（已在 2.1.337 版本上确认）。代理程序的费用另计。命令在 shell 中输入。测试只在 macOS 上运行过。"
+      "en": "macOS or Linux, Python 3.9 or later (run with 3.9.6 and 3.13.7), and one agent program that reads a prompt on stdin and prints its answer. The example uses the Claude Code CLI (checked with version 2.1.337). The agent program has its own cost. Type the commands in a shell. The tests were run on macOS only.",
+      "ko": "macOS 또는 Linux, Python 3.9 이상(3.9.6과 3.13.7에서 실행), 그리고 표준 입력으로 지시를 받아 답을 출력하는 에이전트 프로그램 하나가 필요합니다. 예시는 Claude Code CLI(2.1.337 버전에서 확인)를 씁니다. 에이전트 프로그램의 사용 비용은 따로 듭니다. 명령은 셸에 입력합니다. 테스트는 macOS에서만 실행했습니다.",
+      "ja": "macOS または Linux、Python 3.9 以上（3.9.6 と 3.13.7 で実行）、そして標準入力で指示を受け取り返信を出力するエージェントプログラムが1つ必要です。例では Claude Code CLI（バージョン 2.1.337 で確認）を使います。エージェントプログラムの利用料金は別にかかります。コマンドはシェルに入力します。テストは macOS でのみ実行しました。",
+      "zh": "需要 macOS 或 Linux、Python 3.9 及以上版本（已在 3.9.6 和 3.13.7 上运行），以及一个从标准输入读取指令并输出回复的智能体程序。示例使用 Claude Code CLI（已在 2.1.337 版本上确认）。智能体程序的费用另计。命令在 shell 中输入。测试只在 macOS 上运行过。"
     },
     "expected": {
       "en": "The tests end with OK. The last command prints one JSON line with \"state\": \"claimed\" and the evidence that the delegate gave. The state stays claimed because this mandate has no checks.",
-      "ko": "시험은 OK로 끝납니다. 마지막 명령은 \"state\": \"claimed\"와 상대가 낸 근거가 담긴 JSON 한 줄을 출력합니다. 이 위임장에는 검사가 없으므로 상태는 claimed에 머뭅니다.",
+      "ko": "테스트는 OK로 끝납니다. 마지막 명령은 \"state\": \"claimed\"와 상대가 낸 근거가 담긴 JSON 한 줄을 출력합니다. 이 위임장에는 검사가 없으므로 상태는 claimed에 머뭅니다.",
       "ja": "テストは OK で終わります。最後のコマンドは \"state\": \"claimed\" と相手が出した根拠を含む JSON を1行出力します。このマンデートにはチェックがないので、状態は claimed のままです。",
       "zh": "测试以 OK 结束。最后一条命令输出一行 JSON，其中包含 \"state\": \"claimed\" 和对方给出的依据。这份委托书没有检查，所以状态停留在 claimed。"
     },
@@ -343,7 +343,7 @@
           "en": "mandate new checks the contract. mandate run records the intent, starts the agent command, and reads one report block from the reply. A second send of the same turn is refused.",
           "ko": "mandate new가 위임장을 검사합니다. mandate run은 보낼 내용을 원장에 먼저 적고, 에이전트 명령을 실행해 답에서 보고 블록 하나를 읽습니다. 같은 회차는 두 번 보내지 않습니다.",
           "ja": "mandate new がマンデートを検査します。mandate run は送信の意図を台帳に記録し、エージェントのコマンドを起動して、返信からレポートブロックを1つ読み取ります。同じターンは2回送れません。",
-          "zh": "mandate new 检查委托书。mandate run 先把发送意图写入账本，再启动代理命令，并从回复中读取一个报告块。同一回合不能发送两次。"
+          "zh": "mandate new 检查委托书。mandate run 先把发送意图写入账本，再启动智能体命令，并从回复中读取一个报告块。同一回合不能发送两次。"
         },
         "evidence": [
           "ev-lint",
@@ -362,8 +362,8 @@
         "body": {
           "en": "When the delegate asks, the task waits. An agent can answer an ungated mandate, and that answer approves no action. For a gated mandate, only mandate approve at a terminal records a decision.",
           "ko": "상대가 물으면 작업은 기다립니다. 승인이 필요 없는 위임장은 에이전트가 답할 수 있고, 그 답은 어떤 행동도 승인하지 않습니다. 승인이 필요한 위임장은 터미널의 mandate approve만 결정을 기록합니다.",
-          "ja": "相手が質問すると、タスクは待機します。承認が不要なマンデートにはエージェントが答えられますが、その答えはどの操作も承認しません。承認が必要な場合は、ターミナルの mandate approve だけが決定を記録します。",
-          "zh": "对方提问时，任务进入等待。无需批准的委托书可以由代理回答，但该回答不批准任何操作。需要批准时，只有终端中的 mandate approve 才会记录决定。"
+          "ja": "相手が質問すると、タスクは待機します。承認が不要なマンデートにはエージェントが答えられますが、その答えはどの操作も承認しません。承認が必要な場合は、端末の mandate approve だけが決定を記録します。",
+          "zh": "对方提问时，任务进入等待。无需批准的委托书可以由智能体回答，但该回答不批准任何操作。需要批准时，只有终端中的 mandate approve 才会记录决定。"
         },
         "evidence": [
           "ev-answer-refusal",
@@ -377,12 +377,12 @@
           "en": "Check the claim",
           "ko": "주장을 검사합니다",
           "ja": "主張をチェック",
-          "zh": "检查声明"
+          "zh": "检查这一宣称"
         },
         "body": {
           "en": "A \"completed\" report makes the task claimed. mandate verify runs your shell checks: all pass gives verified, one failure gives refuted. The checks never come from a reply.",
           "ko": "\"완료\" 보고가 오면 작업은 claimed가 됩니다. mandate verify가 내 셸 검사를 실행합니다. 모두 통과하면 verified, 하나라도 실패하면 refuted입니다. 검사는 상대의 답에서 가져오지 않습니다.",
-          "ja": "「完了」の報告でタスクは claimed になります。mandate verify が自分のシェルチェックを実行します。すべて通れば verified、1つでも失敗すれば refuted です。チェックは相手の返信からは取得しません。",
+          "ja": "「完了」の報告でタスクは claimed になります。mandate verify が、あなたが書いたシェルチェックを実行します。すべて通れば verified、1つでも失敗すれば refuted です。チェックは相手の返信からは取得しません。",
           "zh": "收到“已完成”的报告后，任务变为 claimed。mandate verify 运行你的 shell 检查：全部通过为 verified，有一项失败为 refuted。检查绝不来自对方的回复。"
         },
         "evidence": [
@@ -400,7 +400,7 @@
         "en": "Give a read-only review to another agent",
         "ko": "다른 에이전트에게 읽기 전용 검토 맡기기",
         "ja": "別のエージェントに読み取り専用のレビューを任せる",
-        "zh": "把只读评审交给另一个代理"
+        "zh": "把只读评审交给另一个智能体"
       },
       "body": {
         "en": "A delegate with read-only tools gets a mandate with a report format and an evidence key for the files that it read. This repository was reviewed this way two times before the first release.",
@@ -419,13 +419,13 @@
         "en": "Let an agent make a file, then test the file yourself",
         "ko": "에이전트가 만든 파일을 내 검사로 확인하기",
         "ja": "エージェントが作ったファイルを自分のチェックで確認する",
-        "zh": "让代理生成文件，再用自己的检查确认"
+        "zh": "让智能体生成文件，再用自己的检查确认"
       },
       "body": {
         "en": "The mandate names the file and holds checks such as test -s report.md. The delegate claims completion. mandate verify decides.",
         "ko": "위임장에 파일 이름과 test -s report.md 같은 검사를 적습니다. 상대는 완료를 주장하고, 판정은 mandate verify가 합니다.",
         "ja": "マンデートにファイル名と test -s report.md のようなチェックを書きます。相手は完了を主張し、判定は mandate verify が行います。",
-        "zh": "委托书中写明文件名和类似 test -s report.md 的检查。对方声明完成，由 mandate verify 判定。"
+        "zh": "委托书中写明文件名和类似 test -s report.md 的检查。对方宣称完成，由 mandate verify 判定。"
       },
       "evidence": [
         "ev-verification",
@@ -443,8 +443,8 @@
       "body": {
         "en": "Put \"payment\" in needs_approval. The delegate must stop and ask before it pays. The agent that sent the task cannot answer for you. You decide with mandate approve in a terminal.",
         "ko": "needs_approval에 \"payment\"를 적습니다. 상대는 결제 전에 멈추고 물어야 합니다. 일을 보낸 에이전트는 사용자 대신 답할 수 없습니다. 결정은 사용자가 터미널에서 mandate approve로 내립니다.",
-        "ja": "needs_approval に \"payment\" を書きます。相手は支払いの前に止まって質問しなければなりません。タスクを送ったエージェントは、あなたの代わりに答えられません。決定はあなたがターミナルで mandate approve を使って行います。",
-        "zh": "在 needs_approval 中写上 \"payment\"。对方在付款前必须停下来询问。发送任务的代理不能替你回答。由你在终端中用 mandate approve 做出决定。"
+        "ja": "needs_approval に \"payment\" を書きます。相手は支払いの前に止まって質問しなければなりません。タスクを送ったエージェントは、あなたの代わりに答えられません。決定はあなたが端末で mandate approve を使って行います。",
+        "zh": "在 needs_approval 中写上 \"payment\"。对方在付款前必须停下来询问。发送任务的智能体不能替你回答。由你在终端中用 mandate approve 做出决定。"
       },
       "evidence": [
         "ev-verification",
@@ -470,7 +470,7 @@
       "id": "gate-scope",
       "body": {
         "en": "The human gate stops relay from a shell without a terminal. A program that creates its own pseudo-terminal can pass. The gate is not a security boundary.",
-        "ko": "사람 승인 장치는 터미널이 없는 셸에서 승인을 대신 전달하는 일을 막습니다. 스스로 가짜 터미널을 만드는 프로그램은 통과할 수 있습니다. 이 장치는 보안 경계가 아닙니다.",
+        "ko": "사람 승인 장치는 터미널이 없는 셸에서 승인을 대신 전달하는 일을 막습니다. 자체적으로 의사 터미널(pty)을 만드는 프로그램은 통과할 수 있습니다. 이 장치는 보안 경계가 아닙니다.",
         "ja": "人間による承認の仕組みは、端末のないシェルからの承認の中継を止めます。自分で疑似端末を作るプログラムは通過できます。これはセキュリティ境界ではありません。",
         "zh": "人工批准机制可以阻止从没有终端的 shell 转达批准。自己创建伪终端的程序可以通过。它不是安全边界。"
       },
@@ -482,7 +482,7 @@
       "id": "platform",
       "body": {
         "en": "macOS and Linux only: the program uses file locks, process groups, a controlling terminal and ps. The tests were run on macOS. Linux is not verified yet. Windows is not supported.",
-        "ko": "macOS와 Linux에서만 동작합니다. 파일 잠금, 프로세스 그룹, 제어 터미널, ps를 쓰기 때문입니다. 시험은 macOS에서 실행했고, Linux는 아직 확인하지 않았습니다. Windows는 지원하지 않습니다.",
+        "ko": "macOS와 Linux에서만 동작합니다. 파일 잠금, 프로세스 그룹, 제어 터미널, ps를 쓰기 때문입니다. 테스트는 macOS에서 실행했고, Linux는 아직 확인하지 않았습니다. Windows는 지원하지 않습니다.",
         "ja": "macOS と Linux のみ対応です。ファイルロック、プロセスグループ、制御端末、ps を使うためです。テストは macOS で実行しました。Linux はまだ確認していません。Windows には対応していません。",
         "zh": "仅支持 macOS 和 Linux：程序使用文件锁、进程组、控制终端和 ps。测试在 macOS 上运行。Linux 尚未验证。不支持 Windows。"
       },
@@ -494,9 +494,9 @@
       "id": "privacy",
       "body": {
         "en": "The ledger keeps each mandate, each full reply and each answer as plain text in ~/.mandate (or MANDATE_HOME), with modes 0700 and 0600. mandate itself sends nothing over the network. The agent program that you register sends the instruction to its own service.",
-        "ko": "원장은 위임장, 답 전문, 내 답변을 ~/.mandate(또는 MANDATE_HOME)에 평문으로 보관하며 권한은 0700과 0600입니다. mandate 자체는 네트워크로 아무것도 보내지 않습니다. 등록한 에이전트 프로그램은 지시문을 자기 서비스로 보냅니다.",
-        "ja": "台帳は、各マンデート、返信の全文、各回答を ~/.mandate(または MANDATE_HOME)に平文で保存し、権限は 0700 と 0600 です。mandate 自体はネットワークに何も送信しません。登録したエージェントプログラムは、指示を自分のサービスへ送信します。",
-        "zh": "账本把每份委托书、每条完整回复和每个回答以明文保存在 ~/.mandate（或 MANDATE_HOME）中，权限为 0700 和 0600。mandate 本身不通过网络发送任何内容。你注册的代理程序会把指令发送到它自己的服务。"
+        "ko": "원장은 위임장, 상대가 보낸 답 전문, 상대의 질문에 준 답변을 ~/.mandate(또는 MANDATE_HOME)에 평문으로 보관하며 권한은 0700과 0600입니다. mandate 자체는 네트워크로 아무것도 보내지 않습니다. 등록한 에이전트 프로그램은 지시문을 자기 서비스로 보냅니다.",
+        "ja": "台帳は、各マンデート、返信の全文、各回答を ~/.mandate（または MANDATE_HOME）に平文で保存し、権限は 0700 と 0600 です。mandate 自体はネットワークに何も送信しません。登録したエージェントプログラムは、指示を自分のサービスへ送信します。",
+        "zh": "账本把每份委托书、每条完整回复和每个回答以明文保存在 ~/.mandate（或 MANDATE_HOME）中，权限为 0700 和 0600。mandate 本身不通过网络发送任何内容。你注册的智能体程序会把指令发送到它自己的服务。"
       },
       "evidence": [
         "ev-ledger"
@@ -505,10 +505,10 @@
     {
       "id": "lint",
       "body": {
-        "en": "The risk lint matches keywords in Korean and English and misses paraphrases. The rule that holds when it misses a word is in the instruction: an action that cannot be undone is forbidden unless needs_approval names it. That rule depends on a delegate that follows its instruction.",
-        "ko": "위험 검사는 한국어와 영어 낱말을 찾는 방식이어서 돌려 말한 표현은 놓칩니다. 낱말을 놓쳤을 때 지켜지는 규칙은 지시문에 있습니다. 되돌릴 수 없는 행동은 needs_approval에 적혀 있지 않으면 금지된다는 규칙입니다. 이 규칙은 상대가 지시문을 따를 때만 효과가 있습니다.",
-        "ja": "リスク検査は韓国語と英語のキーワードを探す方式なので、言い換えた表現は見逃します。見逃したときに効く規則は指示文にあります。取り消せない操作は、needs_approval に書かれていない限り禁止、という規則です。この規則は、相手が指示に従う場合にのみ有効です。",
-        "zh": "风险检查通过匹配韩语和英语关键词来工作，会漏掉换一种说法的表达。漏掉时仍然生效的规则写在指令里：无法撤销的操作，除非 needs_approval 中写明，否则禁止。这条规则只有在对方遵守指令时才有效。"
+        "en": "A mandate without a needs_approval list has no human step. The risk lint asks for a red line when the task text holds a risk word. It matches keywords in Korean and English and misses paraphrases. The rule that holds when it misses a word is in the instruction: an action that cannot be undone is forbidden unless needs_approval names it. That rule depends on a delegate that follows its instruction.",
+        "ko": "needs_approval 목록이 없는 위임장에는 사람이 승인하는 단계가 없습니다. 위험 검사는 과제 문장에 위험 낱말이 있으면 한도를 적으라고 요구합니다. 한국어와 영어 낱말을 찾는 방식이어서 돌려 말한 표현은 놓칩니다. 낱말을 놓쳤을 때 지켜지는 규칙은 지시문에 있습니다. 되돌릴 수 없는 행동은 needs_approval에 적혀 있지 않으면 금지된다는 규칙입니다. 이 규칙은 상대가 지시문을 따를 때만 효과가 있습니다.",
+        "ja": "needs_approval リストのないマンデートには、人間が承認するステップがありません。リスク検査は、タスクの文にリスクを示す語があると制限の記入を求めます。韓国語と英語のキーワードを探す方式なので、言い換えた表現は見逃します。見逃したときに効く規則は指示文にあります。取り消せない操作は、needs_approval に書かれていない限り禁止、という規則です。この規則は、相手が指示に従う場合にのみ有効です。",
+        "zh": "没有 needs_approval 列表的委托书没有人工批准这一步。任务文字中出现风险词时，风险检查会要求写明限制。它通过匹配韩语和英语关键词来工作，会漏掉换一种说法的表达。漏掉时仍然生效的规则写在指令里：无法撤销的操作，除非 needs_approval 中写明，否则禁止。这条规则只有在对方遵守指令时才有效。"
       },
       "evidence": [
         "ev-lint",
@@ -519,9 +519,9 @@
       "id": "scope",
       "body": {
         "en": "No panel, no background service, and no adapter for a hosted assistant. An agent is any command that reads the instruction on stdin and prints the reply. Each run starts that command one time, and its cost is yours.",
-        "ko": "화면 패널, 백그라운드 서비스, 호스팅형 비서용 연결부는 없습니다. 에이전트는 표준 입력으로 지시문을 받아 답을 출력하는 명령이면 됩니다. run을 한 번 실행하면 그 명령이 한 번 실행되고, 그 비용은 사용자가 부담합니다.",
+        "ko": "화면 패널, 백그라운드 서비스, 호스팅형 비서용 어댑터는 없습니다. 에이전트는 표준 입력으로 지시문을 받아 답을 출력하는 명령이면 됩니다. run을 한 번 실행하면 그 명령이 한 번 실행되고, 그 비용은 사용자가 부담합니다.",
         "ja": "パネル、バックグラウンドサービス、ホスト型アシスタント用のアダプターはありません。エージェントは、標準入力で指示を受け取り返信を出力するコマンドであれば何でも構いません。run を1回実行するとそのコマンドが1回起動し、その費用は利用者の負担です。",
-        "zh": "没有面板，没有后台服务，也没有托管助手的适配器。代理可以是任何从标准输入读取指令并输出回复的命令。每次 run 会启动该命令一次，费用由你承担。"
+        "zh": "没有面板，没有后台服务，也没有托管助手的适配器。智能体可以是任何从标准输入读取指令并输出回复的命令。每次 run 会启动该命令一次，费用由你承担。"
       },
       "evidence": [
         "ev-limits"
@@ -534,7 +534,7 @@
       "status": "execution-verified",
       "body": {
         "en": "56 tests pass with Python 3.9.6 and Python 3.13.7 on macOS.",
-        "ko": "macOS의 Python 3.9.6과 Python 3.13.7에서 시험 56개가 통과합니다.",
+        "ko": "macOS의 Python 3.9.6과 Python 3.13.7에서 테스트 56개가 통과합니다.",
         "ja": "macOS の Python 3.9.6 と Python 3.13.7 で、56 個のテストが通ります。",
         "zh": "在 macOS 上，56 个测试在 Python 3.9.6 和 Python 3.13.7 下通过。"
       },
@@ -548,7 +548,7 @@
       "status": "execution-verified",
       "body": {
         "en": "Each of 41 guards was switched off in a copy of the code, and each time a named test failed. Run python3 tests/check_guards.py to repeat this.",
-        "ko": "방어 장치 41개를 코드 사본에서 하나씩 껐고, 그때마다 지정한 시험이 실패했습니다. python3 tests/check_guards.py로 다시 확인할 수 있습니다.",
+        "ko": "방어 장치 41개를 코드 사본에서 하나씩 껐고, 그때마다 지정한 테스트가 실패했습니다. python3 tests/check_guards.py로 다시 확인할 수 있습니다.",
         "ja": "41 個のガードをコードのコピーで1つずつ無効にし、そのたびに対応するテストが失敗しました。python3 tests/check_guards.py で再確認できます。",
         "zh": "在代码副本中逐一关闭 41 个防护，每次都有指定的测试失败。运行 python3 tests/check_guards.py 可以重复这一检查。"
       },
@@ -561,10 +561,10 @@
       "id": "real-runs",
       "status": "execution-verified",
       "body": {
-        "en": "Three flows ran with the Claude Code CLI as the delegate: question and answer, file and checks, and a gated task in which the answer and the approval of an agent were refused.",
-        "ko": "Claude Code CLI를 상대로 세 가지 흐름을 실행했습니다. 질문과 답변, 파일과 검사, 그리고 에이전트의 답변과 승인이 거부되는 승인 필요 작업입니다.",
-        "ja": "Claude Code CLI を相手に、3つのフローを実行しました。質問と回答、ファイルとチェック、そしてエージェントの回答と承認が拒否される承認必須のタスクです。",
-        "zh": "以 Claude Code CLI 作为对方运行了三个流程：提问与回答、文件与检查，以及代理的回答和批准都被拒绝的需批准任务。"
+        "en": "Three flows ran with the Claude Code CLI as the delegate: question and answer, file and checks, and a gated task in which the answer and the approval of an agent were refused. The quick start above also ran from a fresh clone.",
+        "ko": "Claude Code CLI를 상대로 세 가지 흐름을 실행했습니다. 질문과 답변, 파일과 검사, 그리고 에이전트의 답변과 승인이 거부되는 승인 필요 작업입니다. 위의 빠른 시작도 새로 복제한 사본에서 실행했습니다.",
+        "ja": "Claude Code CLI を相手に、3つのフローを実行しました。質問と回答、ファイルとチェック、そしてエージェントの回答と承認が拒否される承認必須のタスクです。上のクイックスタートも、新しくクローンしたコピーで実行しました。",
+        "zh": "以 Claude Code CLI 作为对方运行了三个流程：提问与回答、文件与检查，以及智能体的回答和批准都被拒绝的需批准任务。上面的快速开始也在全新克隆的副本中运行过。"
       },
       "evidence": [
         "ev-verification"
@@ -575,7 +575,7 @@
       "status": "documented",
       "body": {
         "en": "One independent review and two reviews through mandate itself ran before the release. The fixed items have tests. The open items are listed as known limits.",
-        "ko": "공개 전에 독립 검토 한 번과 mandate 자체를 통한 검토 두 번을 받았습니다. 고친 항목에는 시험이 있고, 남은 항목은 알려진 한계로 적어 두었습니다.",
+        "ko": "공개 전에 독립 검토 한 번과 mandate 자체를 통한 검토 두 번을 받았습니다. 고친 항목에는 테스트가 있고, 남은 항목은 알려진 한계로 적어 두었습니다.",
         "ja": "公開前に、独立したレビューを1回、mandate 自体を通したレビューを2回受けました。修正した項目にはテストがあり、残った項目は既知の制限として記載しています。",
         "zh": "发布前进行了一次独立评审和两次通过 mandate 自身进行的评审。已修复的项目都有测试，未解决的项目列为已知限制。"
       },
@@ -588,10 +588,10 @@
       "id": "not-verified",
       "status": "documented",
       "body": {
-        "en": "Not verified: Linux, a person who types mandate approve in a real terminal window, delegates other than the Claude Code CLI, and the Japanese and Chinese text by a native reader.",
-        "ko": "확인하지 않은 것: Linux, 사람이 실제 터미널 창에서 mandate approve를 입력하는 경우, Claude Code CLI가 아닌 상대, 그리고 일본어와 중국어 문장의 원어민 검토입니다.",
-        "ja": "未確認の項目: Linux、人が実際のターミナルウィンドウで mandate approve を入力する場合、Claude Code CLI 以外の相手、そして日本語と中国語の文章のネイティブによる確認です。",
-        "zh": "尚未验证：Linux、由人在真实终端窗口中输入 mandate approve 的情况、Claude Code CLI 以外的对方，以及日语和中文文本的母语者审读。"
+        "en": "Not verified: Linux, a person who types mandate approve in a real terminal window, delegates other than the Claude Code CLI, the skill in an interactive Claude Code session from the first step to the last, and the Japanese and Chinese text by a native reader.",
+        "ko": "확인하지 않은 것: Linux, 사람이 실제 터미널 창에서 mandate approve를 입력하는 경우, Claude Code CLI가 아닌 상대, 대화형 Claude Code 세션에서 스킬을 처음부터 끝까지 쓰는 경우, 그리고 일본어와 중국어 문장의 원어민 검토입니다.",
+        "ja": "未確認の項目：Linux、人が実際の端末ウィンドウで mandate approve を入力する場合、Claude Code CLI 以外の相手、対話型の Claude Code セッションでスキルを最初から最後まで使う場合、そして日本語と中国語の文章のネイティブによる確認です。",
+        "zh": "尚未验证：Linux、由人在真实终端窗口中输入 mandate approve 的情况、Claude Code CLI 以外的对方、在交互式 Claude Code 会话中从头到尾使用技能的情况，以及日语和中文文本的母语者审读。"
       },
       "evidence": [
         "ev-not-verified"
@@ -601,7 +601,7 @@
   "next": {
     "en": "Read docs/DESIGN.md for the state machine, the report block, and the limits of the human gate. Load the skill in Claude Code with claude --plugin-dir and the path of this repository. Report a defect with the exact command and the JSON line that it printed. mandate started as a study of oheasy by fivetaku (MIT). No code of oheasy is in this repository.",
     "ko": "상태 전이, 보고 블록, 사람 승인 장치의 한계는 docs/DESIGN.md에 있습니다. Claude Code에서는 claude --plugin-dir 뒤에 이 저장소의 경로를 적어 스킬을 불러옵니다. 결함을 알릴 때는 실행한 명령과 출력된 JSON 한 줄을 그대로 적어 주십시오. mandate는 fivetaku의 oheasy(MIT)를 분석하면서 시작했습니다. 이 저장소에 oheasy의 코드는 들어 있지 않습니다.",
-    "ja": "状態遷移、レポートブロック、人間による承認の仕組みの限界は docs/DESIGN.md にあります。Claude Code では、claude --plugin-dir の後にこのリポジトリのパスを指定してスキルを読み込みます。不具合を報告するときは、実行したコマンドと出力された JSON の1行をそのまま書いてください。mandate は fivetaku の oheasy(MIT)の分析から始まりました。このリポジトリに oheasy のコードは含まれていません。",
+    "ja": "状態遷移、レポートブロック、人間による承認の仕組みの限界は docs/DESIGN.md にあります。Claude Code では、claude --plugin-dir の後にこのリポジトリのパスを指定してスキルを読み込みます。不具合を報告するときは、実行したコマンドと出力された JSON の1行をそのまま書いてください。mandate は fivetaku の oheasy（MIT）の分析から始まりました。このリポジトリに oheasy のコードは含まれていません。",
     "zh": "状态机、报告块以及人工批准机制的局限见 docs/DESIGN.md。在 Claude Code 中，用 claude --plugin-dir 加上本仓库的路径来加载技能。报告缺陷时，请原样写出执行的命令和它输出的那一行 JSON。mandate 起源于对 fivetaku 的 oheasy（MIT）的研究。本仓库不包含 oheasy 的代码。"
   },
   "visualLocales": [

@@ -177,7 +177,7 @@
       "path": "docs/VERIFICATION.md",
       "lines": [
         10,
-        29
+        30
       ],
       "status": "execution-verified"
     },
@@ -185,8 +185,8 @@
       "id": "ev-not-verified",
       "path": "docs/VERIFICATION.md",
       "lines": [
-        35,
-        41
+        36,
+        42
       ],
       "status": "documented"
     },

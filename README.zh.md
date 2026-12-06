@@ -1,6 +1,6 @@
 # mandate
 
-把一项任务交给另一个代理程序，得到可以信任的状态：对方声明状态，你检查结果，危险操作由人批准。
+把一项任务交给另一个智能体程序，得到可以信任的状态：对方声明状态，你检查结果，委托书写明的操作由人批准。
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | **简体中文**
 
@@ -12,13 +12,13 @@
 
 | | |
 | --- | --- |
-| 状态由对方声明 | 每条指令都带有随机代码。回复中必须有一个报告块，包含该代码和四个状态词之一。没有报告块或有两个时，状态为 unknown。不根据沉默来猜测。 |
-| 无法撤销的操作由人批准 | 委托书中写明需要批准的操作（如付款）。此时 answer 命令会拒绝代理，approve 命令需要终端和确认码。它用来阻止转达批准，不是安全边界。 |
-| 声明不等于结果 | 收到“已完成”的报告后，状态是 claimed。只有你自己的 shell 检查通过的 mandate verify 才会把状态变为 verified。没有检查的委托书无法变为 verified。 |
+| 状态由对方声明 | 每条指令都带有随机代码。回复中必须恰好有一个报告块，包含该代码和四个状态词之一。没有报告块、有两个，或写成“not completed”时，状态为 unknown。不根据沉默来猜测。 |
+| 无法撤销的操作由人批准 | 委托书中写明需要批准的操作（如付款）。这时 answer 命令会拒绝智能体，approve 命令需要终端和确认码。它用来阻止转达批准，不是安全边界。 |
+| 宣称不等于结果 | 收到“已完成”的报告后，状态是 claimed。只有你自己的 shell 检查通过的 mandate verify 才会把状态变为 verified。没有检查的委托书无法变为 verified。 |
 
 ## 快速开始
 
-需要 macOS 或 Linux、Python 3.9 及以上版本，以及一个从标准输入读取指令并输出回答的代理程序。示例使用 Claude Code CLI（已在 2.1.337 版本上确认）。代理程序的费用另计。命令在 shell 中输入。测试只在 macOS 上运行过。
+需要 macOS 或 Linux、Python 3.9 及以上版本（已在 3.9.6 和 3.13.7 上运行），以及一个从标准输入读取指令并输出回复的智能体程序。示例使用 Claude Code CLI（已在 2.1.337 版本上确认）。智能体程序的费用另计。命令在 shell 中输入。测试只在 macOS 上运行过。
 
 ```text
 git clone https://github.com/grow1023/mandate.git && cd mandate
@@ -38,35 +38,35 @@ bin/mandate run first-task --to reader
 
 ### 填写并发送
 
-mandate new 检查委托书。mandate run 先把发送意图写入账本，再启动代理命令，并从回复中读取一个报告块。同一回合不能发送两次。
+mandate new 检查委托书。mandate run 先把发送意图写入账本，再启动智能体命令，并从回复中读取一个报告块。同一回合不能发送两次。
 
 ### 回答或批准
 
-对方提问时，任务进入等待。无需批准的委托书可以由代理回答，但该回答不批准任何操作。需要批准时，只有终端中的 mandate approve 才会记录决定。
+对方提问时，任务进入等待。无需批准的委托书可以由智能体回答，但该回答不批准任何操作。需要批准时，只有终端中的 mandate approve 才会记录决定。
 
-### 检查声明
+### 检查这一宣称
 
 收到“已完成”的报告后，任务变为 claimed。mandate verify 运行你的 shell 检查：全部通过为 verified，有一项失败为 refuted。检查绝不来自对方的回复。
 
 ## 使用场景
 
-### 把只读评审交给另一个代理
+### 把只读评审交给另一个智能体
 
 向只有只读工具的对方发送一份委托书，其中写明报告格式和“已读文件”依据项。本仓库在首次发布前也用这种方式评审了两次。
 
-### 让代理生成文件，再用自己的检查确认
+### 让智能体生成文件，再用自己的检查确认
 
-委托书中写明文件名和类似 test -s report.md 的检查。对方声明完成，由 mandate verify 判定。
+委托书中写明文件名和类似 test -s report.md 的检查。对方宣称完成，由 mandate verify 判定。
 
 ### 可能花钱的任务
 
-在 needs_approval 中写上 "payment"。对方在付款前必须停下来询问。发送任务的代理不能替你回答。由你在终端中用 mandate approve 做出决定。
+在 needs_approval 中写上 "payment"。对方在付款前必须停下来询问。发送任务的智能体不能替你回答。由你在终端中用 mandate approve 做出决定。
 
 ![状态由对方声明: 说明示意图，并非实际应用截图](assets/zh/gallery-1.png)
 
 ![无法撤销的操作由人批准: 说明示意图，并非实际应用截图](assets/zh/gallery-2.png)
 
-![声明不等于结果: 说明示意图，并非实际应用截图](assets/zh/gallery-3.png)
+![宣称不等于结果: 说明示意图，并非实际应用截图](assets/zh/gallery-3.png)
 
 ## 限制与隐私
 
@@ -76,19 +76,19 @@ mandate new 检查委托书。mandate run 先把发送意图写入账本，再�
 
 - 仅支持 macOS 和 Linux：程序使用文件锁、进程组、控制终端和 ps。测试在 macOS 上运行。Linux 尚未验证。不支持 Windows。
 
-- 账本把每份委托书、每条完整回复和每个回答以明文保存在 ~/.mandate（或 MANDATE_HOME）中，权限为 0700 和 0600。mandate 本身不通过网络发送任何内容。你注册的代理程序会把指令发送到它自己的服务。
+- 账本把每份委托书、每条完整回复和每个回答以明文保存在 ~/.mandate（或 MANDATE_HOME）中，权限为 0700 和 0600。mandate 本身不通过网络发送任何内容。你注册的智能体程序会把指令发送到它自己的服务。
 
-- 风险检查通过匹配韩语和英语关键词来工作，会漏掉换一种说法的表达。漏掉时仍然生效的规则写在指令里：无法撤销的操作，除非 needs_approval 中写明，否则禁止。这条规则只有在对方遵守指令时才有效。
+- 没有 needs_approval 列表的委托书没有人工批准这一步。任务文字中出现风险词时，风险检查会要求写明限制。它通过匹配韩语和英语关键词来工作，会漏掉换一种说法的表达。漏掉时仍然生效的规则写在指令里：无法撤销的操作，除非 needs_approval 中写明，否则禁止。这条规则只有在对方遵守指令时才有效。
 
-- 没有面板，没有后台服务，也没有托管助手的适配器。代理可以是任何从标准输入读取指令并输出回复的命令。每次 run 会启动该命令一次，费用由你承担。
+- 没有面板，没有后台服务，也没有托管助手的适配器。智能体可以是任何从标准输入读取指令并输出回复的命令。每次 run 会启动该命令一次，费用由你承担。
 
 ## 验证状态
 
 - **已验证运行**: 在 macOS 上，56 个测试在 Python 3.9.6 和 Python 3.13.7 下通过。
 - **已验证运行**: 在代码副本中逐一关闭 41 个防护，每次都有指定的测试失败。运行 python3 tests/check_guards.py 可以重复这一检查。
-- **已验证运行**: 以 Claude Code CLI 作为对方运行了三个流程：提问与回答、文件与检查，以及代理的回答和批准都被拒绝的需批准任务。
+- **已验证运行**: 以 Claude Code CLI 作为对方运行了三个流程：提问与回答、文件与检查，以及智能体的回答和批准都被拒绝的需批准任务。上面的快速开始也在全新克隆的副本中运行过。
 - **文档说明**: 发布前进行了一次独立评审和两次通过 mandate 自身进行的评审。已修复的项目都有测试，未解决的项目列为已知限制。
-- **文档说明**: 尚未验证：Linux、由人在真实终端窗口中输入 mandate approve 的情况、Claude Code CLI 以外的对方，以及日语和中文文本的母语者审读。
+- **文档说明**: 尚未验证：Linux、由人在真实终端窗口中输入 mandate approve 的情况、Claude Code CLI 以外的对方、在交互式 Claude Code 会话中从头到尾使用技能的情况，以及日语和中文文本的母语者审读。
 
 ## 下一步
 
@@ -118,8 +118,8 @@ mandate new 检查委托书。mandate run 先把发送意图写入账本，再�
 - `ev-ledger`: `mandate/ledger.py`, L61–L106 (已验证运行)
 - `ev-tests`: `tests/test_mandate.py`, L1–L5 (已验证运行)
 - `ev-guards`: `tests/check_guards.py`, L2–L7 (已验证运行)
-- `ev-verification`: `docs/VERIFICATION.md`, L10–L29 (已验证运行)
-- `ev-not-verified`: `docs/VERIFICATION.md`, L35–L41 (文档说明)
+- `ev-verification`: `docs/VERIFICATION.md`, L10–L30 (已验证运行)
+- `ev-not-verified`: `docs/VERIFICATION.md`, L36–L42 (文档说明)
 - `ev-skill`: `skills/mandate/SKILL.md`, L6–L17 (文档说明)
 - `ev-version`: `mandate/__init__.py`, L2–L2 (已检查代码)
 - `ev-license`: `LICENSE`, L1–L3 (已检查代码)

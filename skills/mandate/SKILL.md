@@ -30,12 +30,12 @@ A mandate is a JSON file with these fields.
 | evidence | What a "completed" report must contain. Write each entry as `key: what it is`. |
 | checks | Shell commands that you can run to test the result. |
 
-`goal` and `report` are necessary. The risk classes are payment, send, call, delete, and account.
+`goal` and `report` are necessary. The risk classes are payment, send, call, delete, account, and booking.
 
 1. Fill each field from the conversation, your memory, and earlier tasks. Do not ask for a value that you can infer.
 2. Find the values that change the result and that you cannot infer.
 3. Ask for those values in one AskUserQuestion call. Use at most 4 questions. Give 2 to 4 options for each question. Put your best estimate first.
-4. Always ask about money, messages to other people, phone calls, deletion, and account changes. Put each one in `forbidden` or in `needs_approval`. The user decides which list.
+4. Always ask about money, bookings, messages to other people, phone calls, deletion, and account changes. Put each one in `forbidden` or in `needs_approval`. The user decides which list.
 5. Do not ask when the request is already specific, or when the user told you to send it.
 6. Add `checks` when a command can test the result. Example: `test -s report.md`.
 7. Do not put a password, a card number, or a one-time code in a mandate.
