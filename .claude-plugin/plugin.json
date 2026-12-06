@@ -1,0 +1,20 @@
+{
+  "name": "mandate",
+  "version": "0.1.0",
+  "description": "Hand one task to another agent from Claude Code. A machine-checked contract goes out, and a state that you can trust comes back.",
+  "author": {
+    "name": "grow1023",
+    "url": "https://github.com/grow1023"
+  },
+  "homepage": "https://github.com/grow1023/mandate",
+  "repository": "https://github.com/grow1023/mandate",
+  "license": "MIT",
+  "keywords": [
+    "delegation",
+    "agents",
+    "human-in-the-loop",
+    "ledger",
+    "a2a"
+  ],
+  "skills": "./skills"
+}
