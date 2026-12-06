@@ -194,7 +194,7 @@
       "path": "docs/VERIFICATION.md",
       "lines": [
         10,
-        30
+        36
       ],
       "status": "execution-verified"
     },
@@ -202,8 +202,8 @@
       "id": "ev-not-verified",
       "path": "docs/VERIFICATION.md",
       "lines": [
-        36,
-        42
+        42,
+        48
       ],
       "status": "documented"
     },
@@ -233,6 +233,15 @@
         3
       ],
       "status": "code-verified"
+    },
+    {
+      "id": "ev-ci",
+      "path": "docs/VERIFICATION.md",
+      "lines": [
+        18,
+        22
+      ],
+      "status": "execution-verified"
     }
   ],
   "benefits": [
@@ -306,10 +315,10 @@
       "bin/mandate run first-task --to reader"
     ],
     "prerequisites": {
-      "en": "macOS or Linux, Python 3.9 or later (run with 3.9.6 and 3.13.7), and one agent program that reads a prompt on stdin and prints its answer. The example uses the Claude Code CLI (checked with version 2.1.337). The agent program has its own cost. Type the commands in a shell. The tests were run on macOS only.",
-      "ko": "macOS 또는 Linux, Python 3.9 이상(3.9.6과 3.13.7에서 실행), 그리고 표준 입력으로 지시를 받아 답을 출력하는 에이전트 프로그램 하나가 필요합니다. 예시는 Claude Code CLI(2.1.337 버전에서 확인)를 씁니다. 에이전트 프로그램의 사용 비용은 따로 듭니다. 명령은 셸에 입력합니다. 테스트는 macOS에서만 실행했습니다.",
-      "ja": "macOS または Linux、Python 3.9 以上（3.9.6 と 3.13.7 で実行）、そして標準入力で指示を受け取り返信を出力するエージェントプログラムが1つ必要です。例では Claude Code CLI（バージョン 2.1.337 で確認）を使います。エージェントプログラムの利用料金は別にかかります。コマンドはシェルに入力します。テストは macOS でのみ実行しました。",
-      "zh": "需要 macOS 或 Linux、Python 3.9 及以上版本（已在 3.9.6 和 3.13.7 上运行），以及一个从标准输入读取指令并输出回复的智能体程序。示例使用 Claude Code CLI（已在 2.1.337 版本上确认）。智能体程序的费用另计。命令在 shell 中输入。测试只在 macOS 上运行过。"
+      "en": "macOS or Linux, Python 3.9 or later (run with 3.9.6 and 3.13.7), and one agent program that reads a prompt on stdin and prints its answer. The example uses the Claude Code CLI (checked with version 2.1.337). The agent program has its own cost. Type the commands in a shell. The tests run on macOS and, in CI, on Ubuntu.",
+      "ko": "macOS 또는 Linux, Python 3.9 이상(3.9.6과 3.13.7에서 실행), 그리고 표준 입력으로 지시를 받아 답을 출력하는 에이전트 프로그램 하나가 필요합니다. 예시는 Claude Code CLI(2.1.337 버전에서 확인)를 씁니다. 에이전트 프로그램의 사용 비용은 따로 듭니다. 명령은 셸에 입력합니다. 테스트는 macOS에서, 그리고 CI의 Ubuntu에서 실행합니다.",
+      "ja": "macOS または Linux、Python 3.9 以上（3.9.6 と 3.13.7 で実行）、そして標準入力で指示を受け取り返信を出力するエージェントプログラムが1つ必要です。例では Claude Code CLI（バージョン 2.1.337 で確認）を使います。エージェントプログラムの利用料金は別にかかります。コマンドはシェルに入力します。テストは macOS と、CI 上の Ubuntu で実行しています。",
+      "zh": "需要 macOS 或 Linux、Python 3.9 及以上版本（已在 3.9.6 和 3.13.7 上运行），以及一个从标准输入读取指令并输出回复的智能体程序。示例使用 Claude Code CLI（已在 2.1.337 版本上确认）。智能体程序的费用另计。命令在 shell 中输入。测试在 macOS 上运行，并在 CI 的 Ubuntu 上运行。"
     },
     "expected": {
       "en": "The tests end with OK. The last command prints one JSON line with \"state\": \"claimed\" and the evidence that the delegate gave. The state stays claimed because this mandate has no checks.",
@@ -481,12 +490,13 @@
     {
       "id": "platform",
       "body": {
-        "en": "macOS and Linux only: the program uses file locks, process groups, a controlling terminal and ps. The tests were run on macOS. Linux is not verified yet. Windows is not supported.",
-        "ko": "macOS와 Linux에서만 동작합니다. 파일 잠금, 프로세스 그룹, 제어 터미널, ps를 쓰기 때문입니다. 테스트는 macOS에서 실행했고, Linux는 아직 확인하지 않았습니다. Windows는 지원하지 않습니다.",
-        "ja": "macOS と Linux のみ対応です。ファイルロック、プロセスグループ、制御端末、ps を使うためです。テストは macOS で実行しました。Linux はまだ確認していません。Windows には対応していません。",
-        "zh": "仅支持 macOS 和 Linux：程序使用文件锁、进程组、控制终端和 ps。测试在 macOS 上运行。Linux 尚未验证。不支持 Windows。"
+        "en": "macOS and Linux only: the program uses file locks, process groups, a controlling terminal and ps. The tests pass on macOS and, in CI, on Ubuntu. A real agent program was run as a delegate on macOS only. Windows is not supported.",
+        "ko": "macOS와 Linux에서만 동작합니다. 파일 잠금, 프로세스 그룹, 제어 터미널, ps를 쓰기 때문입니다. 테스트는 macOS와 CI의 Ubuntu에서 통과합니다. 실제 에이전트 프로그램을 상대로 실행해 본 것은 macOS뿐입니다. Windows는 지원하지 않습니다.",
+        "ja": "macOS と Linux のみ対応です。ファイルロック、プロセスグループ、制御端末、ps を使うためです。テストは macOS と CI 上の Ubuntu で通ります。実際のエージェントプログラムを相手に実行したのは macOS だけです。Windows には対応していません。",
+        "zh": "仅支持 macOS 和 Linux：程序使用文件锁、进程组、控制终端和 ps。测试在 macOS 和 CI 的 Ubuntu 上通过。只在 macOS 上以真实的智能体程序作为对方运行过。不支持 Windows。"
       },
       "evidence": [
+        "ev-ci",
         "ev-not-verified"
       ]
     },
@@ -533,14 +543,15 @@
       "id": "tests",
       "status": "execution-verified",
       "body": {
-        "en": "56 tests pass with Python 3.9.6 and Python 3.13.7 on macOS.",
-        "ko": "macOS의 Python 3.9.6과 Python 3.13.7에서 테스트 56개가 통과합니다.",
-        "ja": "macOS の Python 3.9.6 と Python 3.13.7 で、56 個のテストが通ります。",
-        "zh": "在 macOS 上，56 个测试在 Python 3.9.6 和 Python 3.13.7 下通过。"
+        "en": "56 tests pass with Python 3.9.6 and Python 3.13.7 on macOS. In CI they pass on Ubuntu with Python 3.9 and 3.13, and on macOS with Python 3.13.",
+        "ko": "macOS의 Python 3.9.6과 Python 3.13.7에서 테스트 56개가 통과합니다. CI에서는 Ubuntu의 Python 3.9와 3.13, macOS의 Python 3.13에서 통과합니다.",
+        "ja": "macOS の Python 3.9.6 と Python 3.13.7 で、56 個のテストが通ります。CI では、Ubuntu の Python 3.9 と 3.13、macOS の Python 3.13 で通ります。",
+        "zh": "在 macOS 上，56 个测试在 Python 3.9.6 和 Python 3.13.7 下通过。在 CI 中，它们在 Ubuntu 的 Python 3.9 和 3.13 以及 macOS 的 Python 3.13 下通过。"
       },
       "evidence": [
         "ev-tests",
-        "ev-verification"
+        "ev-verification",
+        "ev-ci"
       ]
     },
     {
@@ -588,10 +599,10 @@
       "id": "not-verified",
       "status": "documented",
       "body": {
-        "en": "Not verified: Linux, a person who types mandate approve in a real terminal window, delegates other than the Claude Code CLI, the skill in an interactive Claude Code session from the first step to the last, and the Japanese and Chinese text by a native reader.",
-        "ko": "확인하지 않은 것: Linux, 사람이 실제 터미널 창에서 mandate approve를 입력하는 경우, Claude Code CLI가 아닌 상대, 대화형 Claude Code 세션에서 스킬을 처음부터 끝까지 쓰는 경우, 그리고 일본어와 중국어 문장의 원어민 검토입니다.",
-        "ja": "未確認の項目：Linux、人が実際の端末ウィンドウで mandate approve を入力する場合、Claude Code CLI 以外の相手、対話型の Claude Code セッションでスキルを最初から最後まで使う場合、そして日本語と中国語の文章のネイティブによる確認です。",
-        "zh": "尚未验证：Linux、由人在真实终端窗口中输入 mandate approve 的情况、Claude Code CLI 以外的对方、在交互式 Claude Code 会话中从头到尾使用技能的情况，以及日语和中文文本的母语者审读。"
+        "en": "Not verified: a real agent program as the delegate on Linux, a person who types mandate approve in a real terminal window, delegates other than the Claude Code CLI, the skill in an interactive Claude Code session from the first step to the last, and the Japanese and Chinese text by a native reader.",
+        "ko": "확인하지 않은 것: Linux에서 실제 에이전트 프로그램을 상대로 한 실행, 사람이 실제 터미널 창에서 mandate approve를 입력하는 경우, Claude Code CLI가 아닌 상대, 대화형 Claude Code 세션에서 스킬을 처음부터 끝까지 쓰는 경우, 그리고 일본어와 중국어 문장의 원어민 검토입니다.",
+        "ja": "未確認の項目：Linux で実際のエージェントプログラムを相手にした実行、人が実際の端末ウィンドウで mandate approve を入力する場合、Claude Code CLI 以外の相手、対話型の Claude Code セッションでスキルを最初から最後まで使う場合、そして日本語と中国語の文章のネイティブによる確認です。",
+        "zh": "尚未验证：在 Linux 上以真实的智能体程序作为对方运行、由人在真实终端窗口中输入 mandate approve 的情况、Claude Code CLI 以外的对方、在交互式 Claude Code 会话中从头到尾使用技能的情况，以及日语和中文文本的母语者审读。"
       },
       "evidence": [
         "ev-not-verified"

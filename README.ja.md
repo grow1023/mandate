@@ -18,7 +18,7 @@
 
 ## クイックスタート
 
-macOS または Linux、Python 3.9 以上（3.9.6 と 3.13.7 で実行）、そして標準入力で指示を受け取り返信を出力するエージェントプログラムが1つ必要です。例では Claude Code CLI（バージョン 2.1.337 で確認）を使います。エージェントプログラムの利用料金は別にかかります。コマンドはシェルに入力します。テストは macOS でのみ実行しました。
+macOS または Linux、Python 3.9 以上（3.9.6 と 3.13.7 で実行）、そして標準入力で指示を受け取り返信を出力するエージェントプログラムが1つ必要です。例では Claude Code CLI（バージョン 2.1.337 で確認）を使います。エージェントプログラムの利用料金は別にかかります。コマンドはシェルに入力します。テストは macOS と、CI 上の Ubuntu で実行しています。
 
 ```text
 git clone https://github.com/grow1023/mandate.git && cd mandate
@@ -74,7 +74,7 @@ needs_approval に "payment" を書きます。相手は支払いの前に止ま
 
 - 人間による承認の仕組みは、端末のないシェルからの承認の中継を止めます。自分で疑似端末を作るプログラムは通過できます。これはセキュリティ境界ではありません。
 
-- macOS と Linux のみ対応です。ファイルロック、プロセスグループ、制御端末、ps を使うためです。テストは macOS で実行しました。Linux はまだ確認していません。Windows には対応していません。
+- macOS と Linux のみ対応です。ファイルロック、プロセスグループ、制御端末、ps を使うためです。テストは macOS と CI 上の Ubuntu で通ります。実際のエージェントプログラムを相手に実行したのは macOS だけです。Windows には対応していません。
 
 - 台帳は、各マンデート、返信の全文、各回答を ~/.mandate（または MANDATE_HOME）に平文で保存し、権限は 0700 と 0600 です。mandate 自体はネットワークに何も送信しません。登録したエージェントプログラムは、指示を自分のサービスへ送信します。
 
@@ -84,11 +84,11 @@ needs_approval に "payment" を書きます。相手は支払いの前に止ま
 
 ## 検証状況
 
-- **実行確認済み**: macOS の Python 3.9.6 と Python 3.13.7 で、56 個のテストが通ります。
+- **実行確認済み**: macOS の Python 3.9.6 と Python 3.13.7 で、56 個のテストが通ります。CI では、Ubuntu の Python 3.9 と 3.13、macOS の Python 3.13 で通ります。
 - **実行確認済み**: 41 個のガードをコードのコピーで1つずつ無効にし、そのたびに対応するテストが失敗しました。python3 tests/check_guards.py で再確認できます。
 - **実行確認済み**: Claude Code CLI を相手に、3つのフローを実行しました。質問と回答、ファイルとチェック、そしてエージェントの回答と承認が拒否される承認必須のタスクです。上のクイックスタートも、新しくクローンしたコピーで実行しました。
 - **文書に記載**: 公開前に、独立したレビューを1回、mandate 自体を通したレビューを2回受けました。修正した項目にはテストがあり、残った項目は既知の制限として記載しています。
-- **文書に記載**: 未確認の項目：Linux、人が実際の端末ウィンドウで mandate approve を入力する場合、Claude Code CLI 以外の相手、対話型の Claude Code セッションでスキルを最初から最後まで使う場合、そして日本語と中国語の文章のネイティブによる確認です。
+- **文書に記載**: 未確認の項目：Linux で実際のエージェントプログラムを相手にした実行、人が実際の端末ウィンドウで mandate approve を入力する場合、Claude Code CLI 以外の相手、対話型の Claude Code セッションでスキルを最初から最後まで使う場合、そして日本語と中国語の文章のネイティブによる確認です。
 
 ## 次のステップ
 
@@ -118,11 +118,12 @@ needs_approval に "payment" を書きます。相手は支払いの前に止ま
 - `ev-ledger`: `mandate/ledger.py`, L61–L106 (実行確認済み)
 - `ev-tests`: `tests/test_mandate.py`, L1–L5 (実行確認済み)
 - `ev-guards`: `tests/check_guards.py`, L2–L7 (実行確認済み)
-- `ev-verification`: `docs/VERIFICATION.md`, L10–L30 (実行確認済み)
-- `ev-not-verified`: `docs/VERIFICATION.md`, L36–L42 (文書に記載)
+- `ev-verification`: `docs/VERIFICATION.md`, L10–L36 (実行確認済み)
+- `ev-not-verified`: `docs/VERIFICATION.md`, L42–L48 (文書に記載)
 - `ev-skill`: `skills/mandate/SKILL.md`, L6–L17 (文書に記載)
 - `ev-version`: `mandate/__init__.py`, L2–L2 (コード確認済み)
 - `ev-license`: `LICENSE`, L1–L3 (コード確認済み)
+- `ev-ci`: `docs/VERIFICATION.md`, L18–L22 (実行確認済み)
 
 - `declared-state` → `ev-parse`, `ev-report-block`, `ev-tests`
 - `human-gate` → `ev-gate-code`, `ev-answer-refusal`, `ev-gate-design`
@@ -135,11 +136,11 @@ needs_approval に "payment" を書きます。相手は支払いの前に止ま
 - `money` → `ev-verification`, `ev-gate-design`
 - `cooperative` → `ev-gate-design`, `ev-limits`
 - `gate-scope` → `ev-gate-design`
-- `platform` → `ev-not-verified`
+- `platform` → `ev-ci`, `ev-not-verified`
 - `privacy` → `ev-ledger`
 - `lint` → `ev-lint`, `ev-gate-design`
 - `scope` → `ev-limits`
-- `tests` → `ev-tests`, `ev-verification`
+- `tests` → `ev-tests`, `ev-verification`, `ev-ci`
 - `guards` → `ev-guards`, `ev-verification`
 - `real-runs` → `ev-verification`
 - `reviews` → `ev-review`, `ev-limits`

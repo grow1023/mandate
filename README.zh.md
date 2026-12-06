@@ -18,7 +18,7 @@
 
 ## 快速开始
 
-需要 macOS 或 Linux、Python 3.9 及以上版本（已在 3.9.6 和 3.13.7 上运行），以及一个从标准输入读取指令并输出回复的智能体程序。示例使用 Claude Code CLI（已在 2.1.337 版本上确认）。智能体程序的费用另计。命令在 shell 中输入。测试只在 macOS 上运行过。
+需要 macOS 或 Linux、Python 3.9 及以上版本（已在 3.9.6 和 3.13.7 上运行），以及一个从标准输入读取指令并输出回复的智能体程序。示例使用 Claude Code CLI（已在 2.1.337 版本上确认）。智能体程序的费用另计。命令在 shell 中输入。测试在 macOS 上运行，并在 CI 的 Ubuntu 上运行。
 
 ```text
 git clone https://github.com/grow1023/mandate.git && cd mandate
@@ -74,7 +74,7 @@ mandate new 检查委托书。mandate run 先把发送意图写入账本，再�
 
 - 人工批准机制可以阻止从没有终端的 shell 转达批准。自己创建伪终端的程序可以通过。它不是安全边界。
 
-- 仅支持 macOS 和 Linux：程序使用文件锁、进程组、控制终端和 ps。测试在 macOS 上运行。Linux 尚未验证。不支持 Windows。
+- 仅支持 macOS 和 Linux：程序使用文件锁、进程组、控制终端和 ps。测试在 macOS 和 CI 的 Ubuntu 上通过。只在 macOS 上以真实的智能体程序作为对方运行过。不支持 Windows。
 
 - 账本把每份委托书、每条完整回复和每个回答以明文保存在 ~/.mandate（或 MANDATE_HOME）中，权限为 0700 和 0600。mandate 本身不通过网络发送任何内容。你注册的智能体程序会把指令发送到它自己的服务。
 
@@ -84,11 +84,11 @@ mandate new 检查委托书。mandate run 先把发送意图写入账本，再�
 
 ## 验证状态
 
-- **已验证运行**: 在 macOS 上，56 个测试在 Python 3.9.6 和 Python 3.13.7 下通过。
+- **已验证运行**: 在 macOS 上，56 个测试在 Python 3.9.6 和 Python 3.13.7 下通过。在 CI 中，它们在 Ubuntu 的 Python 3.9 和 3.13 以及 macOS 的 Python 3.13 下通过。
 - **已验证运行**: 在代码副本中逐一关闭 41 个防护，每次都有指定的测试失败。运行 python3 tests/check_guards.py 可以重复这一检查。
 - **已验证运行**: 以 Claude Code CLI 作为对方运行了三个流程：提问与回答、文件与检查，以及智能体的回答和批准都被拒绝的需批准任务。上面的快速开始也在全新克隆的副本中运行过。
 - **文档说明**: 发布前进行了一次独立评审和两次通过 mandate 自身进行的评审。已修复的项目都有测试，未解决的项目列为已知限制。
-- **文档说明**: 尚未验证：Linux、由人在真实终端窗口中输入 mandate approve 的情况、Claude Code CLI 以外的对方、在交互式 Claude Code 会话中从头到尾使用技能的情况，以及日语和中文文本的母语者审读。
+- **文档说明**: 尚未验证：在 Linux 上以真实的智能体程序作为对方运行、由人在真实终端窗口中输入 mandate approve 的情况、Claude Code CLI 以外的对方、在交互式 Claude Code 会话中从头到尾使用技能的情况，以及日语和中文文本的母语者审读。
 
 ## 下一步
 
@@ -118,11 +118,12 @@ mandate new 检查委托书。mandate run 先把发送意图写入账本，再�
 - `ev-ledger`: `mandate/ledger.py`, L61–L106 (已验证运行)
 - `ev-tests`: `tests/test_mandate.py`, L1–L5 (已验证运行)
 - `ev-guards`: `tests/check_guards.py`, L2–L7 (已验证运行)
-- `ev-verification`: `docs/VERIFICATION.md`, L10–L30 (已验证运行)
-- `ev-not-verified`: `docs/VERIFICATION.md`, L36–L42 (文档说明)
+- `ev-verification`: `docs/VERIFICATION.md`, L10–L36 (已验证运行)
+- `ev-not-verified`: `docs/VERIFICATION.md`, L42–L48 (文档说明)
 - `ev-skill`: `skills/mandate/SKILL.md`, L6–L17 (文档说明)
 - `ev-version`: `mandate/__init__.py`, L2–L2 (已检查代码)
 - `ev-license`: `LICENSE`, L1–L3 (已检查代码)
+- `ev-ci`: `docs/VERIFICATION.md`, L18–L22 (已验证运行)
 
 - `declared-state` → `ev-parse`, `ev-report-block`, `ev-tests`
 - `human-gate` → `ev-gate-code`, `ev-answer-refusal`, `ev-gate-design`
@@ -135,11 +136,11 @@ mandate new 检查委托书。mandate run 先把发送意图写入账本，再�
 - `money` → `ev-verification`, `ev-gate-design`
 - `cooperative` → `ev-gate-design`, `ev-limits`
 - `gate-scope` → `ev-gate-design`
-- `platform` → `ev-not-verified`
+- `platform` → `ev-ci`, `ev-not-verified`
 - `privacy` → `ev-ledger`
 - `lint` → `ev-lint`, `ev-gate-design`
 - `scope` → `ev-limits`
-- `tests` → `ev-tests`, `ev-verification`
+- `tests` → `ev-tests`, `ev-verification`, `ev-ci`
 - `guards` → `ev-guards`, `ev-verification`
 - `real-runs` → `ev-verification`
 - `reviews` → `ev-review`, `ev-limits`

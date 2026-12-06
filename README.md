@@ -18,7 +18,7 @@ Hand one task to another agent program. Get back a state you can trust: declared
 
 ## Quick start
 
-macOS or Linux, Python 3.9 or later (run with 3.9.6 and 3.13.7), and one agent program that reads a prompt on stdin and prints its answer. The example uses the Claude Code CLI (checked with version 2.1.337). The agent program has its own cost. Type the commands in a shell. The tests were run on macOS only.
+macOS or Linux, Python 3.9 or later (run with 3.9.6 and 3.13.7), and one agent program that reads a prompt on stdin and prints its answer. The example uses the Claude Code CLI (checked with version 2.1.337). The agent program has its own cost. Type the commands in a shell. The tests run on macOS and, in CI, on Ubuntu.
 
 ```text
 git clone https://github.com/grow1023/mandate.git && cd mandate
@@ -74,7 +74,7 @@ Put "payment" in needs_approval. The delegate must stop and ask before it pays. 
 
 - The human gate stops relay from a shell without a terminal. A program that creates its own pseudo-terminal can pass. The gate is not a security boundary.
 
-- macOS and Linux only: the program uses file locks, process groups, a controlling terminal and ps. The tests were run on macOS. Linux is not verified yet. Windows is not supported.
+- macOS and Linux only: the program uses file locks, process groups, a controlling terminal and ps. The tests pass on macOS and, in CI, on Ubuntu. A real agent program was run as a delegate on macOS only. Windows is not supported.
 
 - The ledger keeps each mandate, each full reply and each answer as plain text in ~/.mandate (or MANDATE_HOME), with modes 0700 and 0600. mandate itself sends nothing over the network. The agent program that you register sends the instruction to its own service.
 
@@ -84,11 +84,11 @@ Put "payment" in needs_approval. The delegate must stop and ask before it pays. 
 
 ## Verification
 
-- **Execution verified**: 56 tests pass with Python 3.9.6 and Python 3.13.7 on macOS.
+- **Execution verified**: 56 tests pass with Python 3.9.6 and Python 3.13.7 on macOS. In CI they pass on Ubuntu with Python 3.9 and 3.13, and on macOS with Python 3.13.
 - **Execution verified**: Each of 41 guards was switched off in a copy of the code, and each time a named test failed. Run python3 tests/check_guards.py to repeat this.
 - **Execution verified**: Three flows ran with the Claude Code CLI as the delegate: question and answer, file and checks, and a gated task in which the answer and the approval of an agent were refused. The quick start above also ran from a fresh clone.
 - **Documented**: One independent review and two reviews through mandate itself ran before the release. The fixed items have tests. The open items are listed as known limits.
-- **Documented**: Not verified: Linux, a person who types mandate approve in a real terminal window, delegates other than the Claude Code CLI, the skill in an interactive Claude Code session from the first step to the last, and the Japanese and Chinese text by a native reader.
+- **Documented**: Not verified: a real agent program as the delegate on Linux, a person who types mandate approve in a real terminal window, delegates other than the Claude Code CLI, the skill in an interactive Claude Code session from the first step to the last, and the Japanese and Chinese text by a native reader.
 
 ## Next steps
 
@@ -118,11 +118,12 @@ Read docs/DESIGN.md for the state machine, the report block, and the limits of t
 - `ev-ledger`: `mandate/ledger.py`, L61–L106 (Execution verified)
 - `ev-tests`: `tests/test_mandate.py`, L1–L5 (Execution verified)
 - `ev-guards`: `tests/check_guards.py`, L2–L7 (Execution verified)
-- `ev-verification`: `docs/VERIFICATION.md`, L10–L30 (Execution verified)
-- `ev-not-verified`: `docs/VERIFICATION.md`, L36–L42 (Documented)
+- `ev-verification`: `docs/VERIFICATION.md`, L10–L36 (Execution verified)
+- `ev-not-verified`: `docs/VERIFICATION.md`, L42–L48 (Documented)
 - `ev-skill`: `skills/mandate/SKILL.md`, L6–L17 (Documented)
 - `ev-version`: `mandate/__init__.py`, L2–L2 (Source inspected)
 - `ev-license`: `LICENSE`, L1–L3 (Source inspected)
+- `ev-ci`: `docs/VERIFICATION.md`, L18–L22 (Execution verified)
 
 - `declared-state` → `ev-parse`, `ev-report-block`, `ev-tests`
 - `human-gate` → `ev-gate-code`, `ev-answer-refusal`, `ev-gate-design`
@@ -135,11 +136,11 @@ Read docs/DESIGN.md for the state machine, the report block, and the limits of t
 - `money` → `ev-verification`, `ev-gate-design`
 - `cooperative` → `ev-gate-design`, `ev-limits`
 - `gate-scope` → `ev-gate-design`
-- `platform` → `ev-not-verified`
+- `platform` → `ev-ci`, `ev-not-verified`
 - `privacy` → `ev-ledger`
 - `lint` → `ev-lint`, `ev-gate-design`
 - `scope` → `ev-limits`
-- `tests` → `ev-tests`, `ev-verification`
+- `tests` → `ev-tests`, `ev-verification`, `ev-ci`
 - `guards` → `ev-guards`, `ev-verification`
 - `real-runs` → `ev-verification`
 - `reviews` → `ev-review`, `ev-limits`

@@ -18,7 +18,7 @@
 
 ## 빠른 시작
 
-macOS 또는 Linux, Python 3.9 이상(3.9.6과 3.13.7에서 실행), 그리고 표준 입력으로 지시를 받아 답을 출력하는 에이전트 프로그램 하나가 필요합니다. 예시는 Claude Code CLI(2.1.337 버전에서 확인)를 씁니다. 에이전트 프로그램의 사용 비용은 따로 듭니다. 명령은 셸에 입력합니다. 테스트는 macOS에서만 실행했습니다.
+macOS 또는 Linux, Python 3.9 이상(3.9.6과 3.13.7에서 실행), 그리고 표준 입력으로 지시를 받아 답을 출력하는 에이전트 프로그램 하나가 필요합니다. 예시는 Claude Code CLI(2.1.337 버전에서 확인)를 씁니다. 에이전트 프로그램의 사용 비용은 따로 듭니다. 명령은 셸에 입력합니다. 테스트는 macOS에서, 그리고 CI의 Ubuntu에서 실행합니다.
 
 ```text
 git clone https://github.com/grow1023/mandate.git && cd mandate
@@ -74,7 +74,7 @@ needs_approval에 "payment"를 적습니다. 상대는 결제 전에 멈추고 �
 
 - 사람 승인 장치는 터미널이 없는 셸에서 승인을 대신 전달하는 일을 막습니다. 자체적으로 의사 터미널(pty)을 만드는 프로그램은 통과할 수 있습니다. 이 장치는 보안 경계가 아닙니다.
 
-- macOS와 Linux에서만 동작합니다. 파일 잠금, 프로세스 그룹, 제어 터미널, ps를 쓰기 때문입니다. 테스트는 macOS에서 실행했고, Linux는 아직 확인하지 않았습니다. Windows는 지원하지 않습니다.
+- macOS와 Linux에서만 동작합니다. 파일 잠금, 프로세스 그룹, 제어 터미널, ps를 쓰기 때문입니다. 테스트는 macOS와 CI의 Ubuntu에서 통과합니다. 실제 에이전트 프로그램을 상대로 실행해 본 것은 macOS뿐입니다. Windows는 지원하지 않습니다.
 
 - 원장은 위임장, 상대가 보낸 답 전문, 상대의 질문에 준 답변을 ~/.mandate(또는 MANDATE_HOME)에 평문으로 보관하며 권한은 0700과 0600입니다. mandate 자체는 네트워크로 아무것도 보내지 않습니다. 등록한 에이전트 프로그램은 지시문을 자기 서비스로 보냅니다.
 
@@ -84,11 +84,11 @@ needs_approval에 "payment"를 적습니다. 상대는 결제 전에 멈추고 �
 
 ## 검증 상태
 
-- **실행 확인**: macOS의 Python 3.9.6과 Python 3.13.7에서 테스트 56개가 통과합니다.
+- **실행 확인**: macOS의 Python 3.9.6과 Python 3.13.7에서 테스트 56개가 통과합니다. CI에서는 Ubuntu의 Python 3.9와 3.13, macOS의 Python 3.13에서 통과합니다.
 - **실행 확인**: 방어 장치 41개를 코드 사본에서 하나씩 껐고, 그때마다 지정한 테스트가 실패했습니다. python3 tests/check_guards.py로 다시 확인할 수 있습니다.
 - **실행 확인**: Claude Code CLI를 상대로 세 가지 흐름을 실행했습니다. 질문과 답변, 파일과 검사, 그리고 에이전트의 답변과 승인이 거부되는 승인 필요 작업입니다. 위의 빠른 시작도 새로 복제한 사본에서 실행했습니다.
 - **문서 기준**: 공개 전에 독립 검토 한 번과 mandate 자체를 통한 검토 두 번을 받았습니다. 고친 항목에는 테스트가 있고, 남은 항목은 알려진 한계로 적어 두었습니다.
-- **문서 기준**: 확인하지 않은 것: Linux, 사람이 실제 터미널 창에서 mandate approve를 입력하는 경우, Claude Code CLI가 아닌 상대, 대화형 Claude Code 세션에서 스킬을 처음부터 끝까지 쓰는 경우, 그리고 일본어와 중국어 문장의 원어민 검토입니다.
+- **문서 기준**: 확인하지 않은 것: Linux에서 실제 에이전트 프로그램을 상대로 한 실행, 사람이 실제 터미널 창에서 mandate approve를 입력하는 경우, Claude Code CLI가 아닌 상대, 대화형 Claude Code 세션에서 스킬을 처음부터 끝까지 쓰는 경우, 그리고 일본어와 중국어 문장의 원어민 검토입니다.
 
 ## 다음 단계
 
@@ -118,11 +118,12 @@ needs_approval에 "payment"를 적습니다. 상대는 결제 전에 멈추고 �
 - `ev-ledger`: `mandate/ledger.py`, L61–L106 (실행 확인)
 - `ev-tests`: `tests/test_mandate.py`, L1–L5 (실행 확인)
 - `ev-guards`: `tests/check_guards.py`, L2–L7 (실행 확인)
-- `ev-verification`: `docs/VERIFICATION.md`, L10–L30 (실행 확인)
-- `ev-not-verified`: `docs/VERIFICATION.md`, L36–L42 (문서 기준)
+- `ev-verification`: `docs/VERIFICATION.md`, L10–L36 (실행 확인)
+- `ev-not-verified`: `docs/VERIFICATION.md`, L42–L48 (문서 기준)
 - `ev-skill`: `skills/mandate/SKILL.md`, L6–L17 (문서 기준)
 - `ev-version`: `mandate/__init__.py`, L2–L2 (코드 확인)
 - `ev-license`: `LICENSE`, L1–L3 (코드 확인)
+- `ev-ci`: `docs/VERIFICATION.md`, L18–L22 (실행 확인)
 
 - `declared-state` → `ev-parse`, `ev-report-block`, `ev-tests`
 - `human-gate` → `ev-gate-code`, `ev-answer-refusal`, `ev-gate-design`
@@ -135,11 +136,11 @@ needs_approval에 "payment"를 적습니다. 상대는 결제 전에 멈추고 �
 - `money` → `ev-verification`, `ev-gate-design`
 - `cooperative` → `ev-gate-design`, `ev-limits`
 - `gate-scope` → `ev-gate-design`
-- `platform` → `ev-not-verified`
+- `platform` → `ev-ci`, `ev-not-verified`
 - `privacy` → `ev-ledger`
 - `lint` → `ev-lint`, `ev-gate-design`
 - `scope` → `ev-limits`
-- `tests` → `ev-tests`, `ev-verification`
+- `tests` → `ev-tests`, `ev-verification`, `ev-ci`
 - `guards` → `ev-guards`, `ev-verification`
 - `real-runs` → `ev-verification`
 - `reviews` → `ev-review`, `ev-limits`

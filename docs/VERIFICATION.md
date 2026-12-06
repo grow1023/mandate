@@ -15,6 +15,12 @@ What was run before the first release on 2026-12-06, and what was not.
 | Guards | `python3 tests/check_guards.py` | each guard that is switched off makes its test fail | 41 guards, 41 failing tests, exit 0 |
 | Plugin manifest | `claude plugin validate .` | no error | passed, one warning (no icon) |
 
+## Continuous integration
+
+After the first push, the workflow in .github/workflows/test.yml ran the tests on GitHub Actions for commit `0ae874e`: Ubuntu 24.04 with Python 3.9, Ubuntu (latest image) with Python 3.13, and macOS with Python 3.13. All three jobs passed: https://github.com/grow1023/mandate/actions/runs/47628081054
+
+The run before it failed for one job before any test started: the newest Ubuntu image has no Python 3.9 build for the setup action. That job now runs on Ubuntu 24.04.
+
 ## Real runs with an agent program
 
 The delegate was `claude -p --safe-mode --model haiku --tools "" --no-session-persistence`, without tools unless the table says so. The first three flows ran two times: before and after the review fixes.
@@ -35,7 +41,7 @@ One reviewer got the code and nine promises, with no conclusions, and tried to b
 
 ## Not verified
 
-- Linux. The tests use file locks, a pseudo-terminal, process groups and `ps`. The workflow in .github/workflows/test.yml runs them on Ubuntu. No run was observed before the first push.
+- Linux outside the test suite. The tests pass on Ubuntu in CI. No real agent program was run as a delegate on Linux.
 - `mandate approve` with a person at a real terminal window. The tests drive it through a pseudo-terminal.
 - Delegates other than the Claude Code CLI.
 - The skill in an interactive Claude Code session from the first step to the last. The load of the skill and each command were checked separately.

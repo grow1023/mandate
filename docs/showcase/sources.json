@@ -177,7 +177,7 @@
       "path": "docs/VERIFICATION.md",
       "lines": [
         10,
-        30
+        36
       ],
       "status": "execution-verified"
     },
@@ -185,8 +185,8 @@
       "id": "ev-not-verified",
       "path": "docs/VERIFICATION.md",
       "lines": [
-        36,
-        42
+        42,
+        48
       ],
       "status": "documented"
     },
@@ -216,6 +216,15 @@
         3
       ],
       "status": "code-verified"
+    },
+    {
+      "id": "ev-ci",
+      "path": "docs/VERIFICATION.md",
+      "lines": [
+        18,
+        22
+      ],
+      "status": "execution-verified"
     }
   ],
   "claims": {
@@ -269,6 +278,7 @@
       "ev-gate-design"
     ],
     "platform": [
+      "ev-ci",
       "ev-not-verified"
     ],
     "privacy": [
@@ -283,7 +293,8 @@
     ],
     "tests": [
       "ev-tests",
-      "ev-verification"
+      "ev-verification",
+      "ev-ci"
     ],
     "guards": [
       "ev-guards",
