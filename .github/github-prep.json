@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "repoType": "cli",
-  "mode": "baseline",
-  "baselineCommit": null,
-  "reviewedHead": "ff17777fa79f6bb94df862ef070cfafdcb82d041",
+  "mode": "update",
+  "baselineCommit": "ff17777fa79f6bb94df862ef070cfafdcb82d041",
+  "reviewedHead": "93c1d25e2318a429e9103256225b4a516e7e0f54",
   "references": [
     {
       "repo": "fivetaku/oheasy",
@@ -76,14 +76,14 @@
     ],
     "install": {
       "command": "git clone https://github.com/grow1023/mandate.git && cd mandate && bin/mandate --version",
-      "status": "unverified",
-      "evidence": "",
-      "reason": "The clone was run from the local repository before the first push. The clone from GitHub can run only after the publish."
+      "status": "verified",
+      "evidence": "After the first push, the clone from GitHub gave the pushed commit and the last command printed 0.1.0.",
+      "reason": ""
     },
     "test": {
       "command": "python3 -m unittest discover -s tests && python3 tests/check_guards.py",
       "status": "verified",
-      "evidence": "56 tests OK with Python 3.9.6 and Python 3.13.7 on macOS. The guard check gave exit 0 with 41 of 41 guards caught. gates/verify_mandate.sh gave exit 0.",
+      "evidence": "56 tests OK with Python 3.9.6 and Python 3.13.7 on macOS. The guard check gave exit 0 with 41 of 41 guards caught. gates/verify_mandate.sh gave exit 0. The test workflow passed on Ubuntu 24.04 with Python 3.9, on Ubuntu with Python 3.13, and on macOS with Python 3.13.",
       "reason": ""
     }
   },
@@ -92,9 +92,9 @@
       ".github/workflows/codeql.yml",
       ".github/workflows/test.yml"
     ],
-    "remote": "unverified",
-    "runUrl": "",
-    "runSha": ""
+    "remote": "success",
+    "runUrl": "https://github.com/grow1023/mandate/actions/runs/47628081054",
+    "runSha": "0ae874ee865528a6d05382587b326c95f6a144c1"
   },
   "license": {
     "status": "present",
@@ -104,15 +104,29 @@
   "privacy": {
     "gaps": []
   },
-  "diffReview": null,
+  "diffReview": {
+    "since": "ff17777fa79f6bb94df862ef070cfafdcb82d041",
+    "files": [
+      ".github/workflows/test.yml",
+      "README.ja.md",
+      "README.ko.md",
+      "README.md",
+      "README.zh.md",
+      "docs/VERIFICATION.md",
+      "docs/showcase/content.json",
+      "docs/showcase/sources.json"
+    ],
+    "summary": "The Python 3.9 job of the test workflow moved to ubuntu-24.04, because the setup action has no Python 3.9 build for the newest Ubuntu image. docs/VERIFICATION.md records the CI run. The four README files and the showcase source files now say that the tests pass on Ubuntu in CI and that a real agent program was run on macOS only. No code of the program changed."
+  },
   "readiness": {
     "verified": [
-      "reproducibility.test"
+      "reproducibility.test",
+      "reproducibility.install",
+      "ci",
+      "the tests on Linux"
     ],
     "unverified": [
-      "ci",
-      "reproducibility.install",
-      "linux",
+      "a real agent program as the delegate on Linux",
       "a person who types mandate approve in a real terminal window",
       "the skill in an interactive Claude Code session from the first step to the last",
       "delegates other than the Claude Code CLI"
