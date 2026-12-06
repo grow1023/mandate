@@ -3,7 +3,7 @@
   "repoType": "cli",
   "mode": "baseline",
   "baselineCommit": null,
-  "reviewedHead": "5e2d5cecfdf3f959419d3ce79f1369033089b01d",
+  "reviewedHead": "ff17777fa79f6bb94df862ef070cfafdcb82d041",
   "references": [
     {
       "repo": "fivetaku/oheasy",
