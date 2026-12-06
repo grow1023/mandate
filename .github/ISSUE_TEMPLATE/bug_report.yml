@@ -1,0 +1,29 @@
+name: Bug report
+description: A defect that you can reproduce
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Give the result that you expected and the result that you got.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps
+      description: The exact commands, and the JSON line that each command printed. Remove private text from replies.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "output of: mandate --version"
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Python version, the agent program"

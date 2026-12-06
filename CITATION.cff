@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "mandate"
+abstract: "A checked delegation contract for agent commands."
+authors:
+  - name: "grow1023"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-06"
+url: "https://github.com/grow1023/mandate"

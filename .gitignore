@@ -4,3 +4,4 @@ __pycache__/
 .mandate/
 .verify/
 .github/publish-denylist.txt
+assets/prompts/

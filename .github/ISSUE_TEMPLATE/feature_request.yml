@@ -1,0 +1,17 @@
+name: Feature request
+description: A change that you want
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What do you propose?
+    validations:
+      required: true

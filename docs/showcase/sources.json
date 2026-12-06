@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "evidence": [
+    {
+      "id": "ev-problem",
+      "path": "docs/DESIGN.md",
+      "lines": [
+        3,
+        15
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-sources",
+      "path": "docs/DESIGN.md",
+      "lines": [
+        17,
+        25
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-states",
+      "path": "docs/DESIGN.md",
+      "lines": [
+        27,
+        61
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-report-block",
+      "path": "docs/DESIGN.md",
+      "lines": [
+        63,
+        72
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-gate-design",
+      "path": "docs/DESIGN.md",
+      "lines": [
+        74,
+        84
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-claims",
+      "path": "docs/DESIGN.md",
+      "lines": [
+        86,
+        90
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-stop",
+      "path": "docs/DESIGN.md",
+      "lines": [
+        92,
+        98
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-review",
+      "path": "docs/DESIGN.md",
+      "lines": [
+        144,
+        146
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-limits",
+      "path": "docs/DESIGN.md",
+      "lines": [
+        148,
+        159
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-lint",
+      "path": "mandate/contract.py",
+      "lines": [
+        76,
+        107
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-render",
+      "path": "mandate/contract.py",
+      "lines": [
+        124,
+        175
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-parse",
+      "path": "mandate/contract.py",
+      "lines": [
+        182,
+        218
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-gate-code",
+      "path": "mandate/gate.py",
+      "lines": [
+        14,
+        45
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-answer-refusal",
+      "path": "mandate/cli.py",
+      "lines": [
+        59,
+        71
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-run",
+      "path": "mandate/runner.py",
+      "lines": [
+        118,
+        193
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-verify",
+      "path": "mandate/runner.py",
+      "lines": [
+        213,
+        237
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-ledger",
+      "path": "mandate/ledger.py",
+      "lines": [
+        61,
+        106
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-tests",
+      "path": "tests/test_mandate.py",
+      "lines": [
+        1,
+        5
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-guards",
+      "path": "tests/check_guards.py",
+      "lines": [
+        2,
+        7
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-verification",
+      "path": "docs/VERIFICATION.md",
+      "lines": [
+        10,
+        29
+      ],
+      "status": "execution-verified"
+    },
+    {
+      "id": "ev-not-verified",
+      "path": "docs/VERIFICATION.md",
+      "lines": [
+        35,
+        41
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-skill",
+      "path": "skills/mandate/SKILL.md",
+      "lines": [
+        6,
+        17
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ev-version",
+      "path": "mandate/__init__.py",
+      "lines": [
+        2,
+        2
+      ],
+      "status": "code-verified"
+    },
+    {
+      "id": "ev-license",
+      "path": "LICENSE",
+      "lines": [
+        1,
+        3
+      ],
+      "status": "code-verified"
+    }
+  ],
+  "claims": {
+    "declared-state": [
+      "ev-parse",
+      "ev-report-block",
+      "ev-tests"
+    ],
+    "human-gate": [
+      "ev-gate-code",
+      "ev-answer-refusal",
+      "ev-gate-design"
+    ],
+    "claim-not-result": [
+      "ev-verify",
+      "ev-claims",
+      "ev-tests"
+    ],
+    "send": [
+      "ev-lint",
+      "ev-run",
+      "ev-ledger"
+    ],
+    "answer": [
+      "ev-answer-refusal",
+      "ev-gate-code",
+      "ev-render"
+    ],
+    "verify": [
+      "ev-verify",
+      "ev-claims",
+      "ev-states"
+    ],
+    "review": [
+      "ev-verification",
+      "ev-review"
+    ],
+    "file": [
+      "ev-verification",
+      "ev-verify"
+    ],
+    "money": [
+      "ev-verification",
+      "ev-gate-design"
+    ],
+    "cooperative": [
+      "ev-gate-design",
+      "ev-limits"
+    ],
+    "gate-scope": [
+      "ev-gate-design"
+    ],
+    "platform": [
+      "ev-not-verified"
+    ],
+    "privacy": [
+      "ev-ledger"
+    ],
+    "lint": [
+      "ev-lint",
+      "ev-gate-design"
+    ],
+    "scope": [
+      "ev-limits"
+    ],
+    "tests": [
+      "ev-tests",
+      "ev-verification"
+    ],
+    "guards": [
+      "ev-guards",
+      "ev-verification"
+    ],
+    "real-runs": [
+      "ev-verification"
+    ],
+    "reviews": [
+      "ev-review",
+      "ev-limits"
+    ],
+    "not-verified": [
+      "ev-not-verified"
+    ],
+    "quickstart": [
+      "ev-verification",
+      "ev-tests"
+    ]
+  }
+}

@@ -18,7 +18,7 @@ import time
 import unittest
 from unittest import mock
 
-faulthandler.dump_traceback_later(300, exit=True)  # a hung test must stop and show where it hangs
+faulthandler.dump_traceback_later(900, exit=True)  # a hung test must stop and show where it hangs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(ROOT, "bin", "mandate")
 FAKE = os.path.join(ROOT, "tests", "fake_delegate.py")

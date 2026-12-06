@@ -1,0 +1,289 @@
+[
+ {
+  "name": "nonce",
+  "file": "mandate/contract.py",
+  "old": "if x.group(1) == nonce]\n    ends = [x for x in _END.finditer(text) if x.group(1) == nonce]",
+  "new": "]\n    ends = [x for x in _END.finditer(text)]",
+  "test": "Contract.test_parse_gives_unknown_for_zero_several_or_broken_blocks"
+ },
+ {
+  "name": "human-gate",
+  "file": "mandate/cli.py",
+  "old": "if contract.human_gate(s[\"mandate\"]):",
+  "new": "if False:",
+  "test": "Gate.test_an_agent_cannot_answer_a_gated_mandate_whatever_the_delegate_says"
+ },
+ {
+  "name": "duplicate-send",
+  "file": "mandate/runner.py",
+  "old": "if s[\"state\"] not in ok:",
+  "new": "if False:",
+  "test": "Flow.test_a_task_cannot_be_sent_twice"
+ },
+ {
+  "name": "terminal",
+  "file": "mandate/cli.py",
+  "old": "text = gate.ask(lines)",
+  "new": "text = \"approved\"",
+  "test": "Gate.test_approve_without_a_terminal_is_refused_and_changes_nothing"
+ },
+ {
+  "name": "control-chars",
+  "file": "mandate/contract.py",
+  "old": "    t = _CTRL.sub(\"\", t)\n",
+  "new": "",
+  "test": "Flow.test_escape_sequences_never_reach_the_ledger_or_the_output"
+ },
+ {
+  "name": "claim-not-verified",
+  "file": "mandate/ledger.py",
+  "old": "state=\"claimed\" if status == \"completed\" else status",
+  "new": "state=\"verified\" if status == \"completed\" else status",
+  "test": "Flow.test_a_completed_report_is_a_claim_until_the_principal_verifies"
+ },
+ {
+  "name": "private-files",
+  "file": "mandate/ledger.py",
+  "old": "os.O_EXCL if create else 0), 0o600)",
+  "new": "os.O_EXCL if create else 0), 0o644)",
+  "test": "Flow.test_state_is_private_with_an_open_umask"
+ },
+ {
+  "name": "private-dir",
+  "file": "mandate/ledger.py",
+  "old": "os.makedirs(d, mode=0o700)",
+  "new": "os.makedirs(d, mode=0o755)",
+  "test": "Flow.test_state_is_private_with_an_open_umask"
+ },
+ {
+  "name": "group-kill",
+  "file": "mandate/runner.py",
+  "old": "            kill_group(proc.pid)\n            try:\n                proc.communicate(timeout=5)",
+  "new": "            proc.kill()\n            try:\n                proc.communicate(timeout=5)",
+  "test": "Flow.test_timeout_stops_the_delegate_and_its_children"
+ },
+ {
+  "name": "risk-lint",
+  "file": "mandate/contract.py",
+  "old": "if re.search(pat, text, re.I) and name not in never | ask:",
+  "new": "if False:",
+  "test": "Contract.test_lint_wants_a_red_line_for_each_risk_class"
+ },
+ {
+  "name": "empty-checks",
+  "file": "mandate/runner.py",
+  "old": "    if not checks:\n        raise Refused(\"this mandate has no checks",
+  "new": "    if False:\n        raise Refused(\"this mandate has no checks",
+  "test": "Flow.test_verify_without_checks_is_refused_and_the_claim_stays"
+ },
+ {
+  "name": "json-on-bug",
+  "file": "mandate/cli.py",
+  "old": "except Exception as e:",
+  "new": "except ZeroDivisionError as e:",
+  "test": "Flow.test_a_bug_still_prints_one_json_line"
+ },
+ {
+  "name": "replay-neutral",
+  "file": "mandate/contract.py",
+  "old": "return re.sub(r\"(MANDATE|END)-REPORT\", r\"\\1_REPORT\", text or \"\").replace(\"HUMAN DECISION\", \"HUMAN_DECISION\")",
+  "new": "return text or \"\"",
+  "test": "Contract.test_render_replays_history_without_live_markers"
+ },
+ {
+  "name": "forged-decision",
+  "file": "mandate/contract.py",
+  "old": ".replace(\"HUMAN DECISION\", \"HUMAN_DECISION\")",
+  "new": "",
+  "test": "Contract.test_a_replayed_reply_cannot_forge_a_human_decision"
+ },
+ {
+  "name": "id-check",
+  "file": "mandate/ledger.py",
+  "old": "if not ID.fullmatch(task_id or \"\"):",
+  "new": "if False:",
+  "test": "Flow.test_a_task_id_cannot_leave_the_state_directory"
+ },
+ {
+  "name": "id-newline",
+  "file": "mandate/ledger.py",
+  "old": "if not ID.fullmatch(task_id or \"\"):",
+  "new": "if not ID.match(task_id or \"\"):",
+  "test": "Flow.test_a_task_id_cannot_leave_the_state_directory"
+ },
+ {
+  "name": "approval-mark",
+  "file": "mandate/contract.py",
+  "old": "if a and a.get(\"by\") == \"human-tty\":",
+  "new": "if a:",
+  "test": "Flow.test_question_answer_and_second_turn"
+ },
+ {
+  "name": "stop-after-end",
+  "file": "mandate/runner.py",
+  "old": "                signal.signal(sig, signal.SIG_IGN)",
+  "new": "                pass",
+  "test": "Flow.test_a_stop_signal_after_the_delegate_ended_does_not_lose_the_reply"
+ },
+ {
+  "name": "torn-line",
+  "file": "mandate/ledger.py",
+  "old": "                    except ValueError:\n                        events.bad.append(n)",
+  "new": "                    except ValueError:\n                        raise Refused(\"x\", \"y\")",
+  "test": "Flow.test_a_torn_ledger_line_does_not_block_the_task"
+ },
+ {
+  "name": "torn-glue",
+  "file": "mandate/ledger.py",
+  "old": "(\"\" if tail[0].endswith(\"\\n\") else \"\\n\") + ",
+  "new": "",
+  "test": "Flow.test_a_torn_ledger_line_does_not_block_the_task"
+ },
+ {
+  "name": "list-resilient",
+  "file": "mandate/cli.py",
+  "old": "        except Refused as e:  # one damaged ledger",
+  "new": "        except ZeroDivisionError as e:  # one damaged ledger",
+  "test": "Flow.test_list_survives_a_damaged_ledger_and_stray_files"
+ },
+ {
+  "name": "cancel-ended",
+  "file": "mandate/runner.py",
+  "old": "if s[\"state\"] in ENDED:",
+  "new": "if False:",
+  "test": "Flow.test_cancel_is_refused_after_the_task_ended"
+ },
+ {
+  "name": "lint-plain",
+  "file": "mandate/contract.py",
+  "old": "elif not all(clean(x, 10 ** 9) == x for x in ([v] if t is str else v)):",
+  "new": "elif False:",
+  "test": "Contract.test_lint_rejects_null_and_control_characters"
+ },
+ {
+  "name": "evidence-on-verified",
+  "file": "mandate/runner.py",
+  "old": "if r.get(\"status\") == \"completed\":",
+  "new": "if s[\"state\"] == \"claimed\":",
+  "test": "Flow.test_verified_still_lists_missing_evidence"
+ },
+ {
+  "name": "empty-decision",
+  "file": "mandate/gate.py",
+  "old": "        if not text:\n            raise Refused(\"the decision was empty",
+  "new": "        if False:\n            raise Refused(\"the decision was empty",
+  "test": "Gate.test_an_empty_decision_sends_nothing"
+ },
+ {
+  "name": "agent-name",
+  "file": "mandate/cli.py",
+  "old": "if not a.argv or not NAME.fullmatch(a.name or \"\"):",
+  "new": "if not a.argv:",
+  "test": "Flow.test_agent_names_are_plain"
+ },
+ {
+  "name": "confirm-code",
+  "file": "mandate/gate.py",
+  "old": " != code:",
+  "new": " == \"never\":",
+  "test": "Gate.test_a_wrong_confirmation_code_sends_nothing"
+ },
+ {
+  "name": "word-forms",
+  "file": "mandate/contract.py",
+  "old": "_S = r\"(?:s|es|ed|ing)?\\b\"",
+  "new": "_S = r\"\\b\"",
+  "test": "Contract.test_lint_sees_word_forms_and_bookings"
+ },
+ {
+  "name": "stale-runner-fail",
+  "file": "mandate/runner.py",
+  "old": "        return s[\"state\"] == \"working\" and s[\"nonce\"] == nonce",
+  "new": "        return s[\"state\"] == \"working\"",
+  "test": "Flow.test_an_old_runner_cannot_touch_a_newer_attempt"
+ },
+ {
+  "name": "unknown-is-not-gone",
+  "file": "mandate/runner.py",
+  "old": "    if now is None:\n        return False",
+  "new": "    if now is None:\n        return True",
+  "test": "Flow.test_a_process_lookup_that_fails_does_not_end_a_live_turn"
+ },
+ {
+  "name": "pipe-wait",
+  "file": "mandate/runner.py",
+  "old": "                proc.communicate(timeout=5)",
+  "new": "                proc.communicate()",
+  "test": "Flow.test_a_timeout_returns_when_a_child_keeps_the_output_pipe"
+ },
+ {
+  "name": "sigint",
+  "file": "mandate/runner.py",
+  "old": "STOP_SIGNALS = (signal.SIGTERM, signal.SIGHUP, signal.SIGINT)",
+  "new": "STOP_SIGNALS = (signal.SIGTERM, signal.SIGHUP)",
+  "test": "Flow.test_a_stop_signal_after_the_delegate_ended_does_not_lose_the_reply"
+ },
+ {
+  "name": "status-ascii",
+  "file": "mandate/contract.py",
+  "old": "[\\s*_`\"'.]*(completed|input[-_ ]required|failed|rejected)[\\s*_`\"'.]*\"\"\", re.A)",
+  "new": "[\\W_]*(completed|input[-_ ]required|failed|rejected)[\\W_]*\"\"\", re.I)",
+  "test": "Contract.test_status_must_be_exactly_one_value"
+ },
+ {
+  "name": "answer-wording",
+  "file": "mandate/contract.py",
+  "old": "It approves no action. \"",
+  "new": "It is an approval. \"",
+  "test": "Contract.test_no_answer_of_an_agent_and_no_task_text_can_approve_an_action"
+ },
+ {
+  "name": "hangup",
+  "file": "mandate/runner.py",
+  "old": "STOP_SIGNALS = (signal.SIGTERM, signal.SIGHUP, signal.SIGINT)",
+  "new": "STOP_SIGNALS = (signal.SIGTERM, signal.SIGINT)",
+  "test": "Flow.test_a_stop_signal_to_the_runner_stops_the_delegate"
+ },
+ {
+  "name": "pid-identity",
+  "file": "mandate/runner.py",
+  "old": "    return now != stamp if stamp else now == \"\"",
+  "new": "    return now == \"\"",
+  "test": "Flow.test_a_process_that_only_shares_the_pid_is_not_stopped"
+ },
+ {
+  "name": "kill-identity",
+  "file": "mandate/runner.py",
+  "old": "    if orphan and same(s[\"child\"], s[\"child_born\"]):",
+  "new": "    if orphan and s[\"child\"]:",
+  "test": "Flow.test_a_process_that_only_shares_the_pid_is_not_stopped"
+ },
+ {
+  "name": "orphan",
+  "file": "mandate/runner.py",
+  "old": "        orphan = s[\"state\"] == \"working\" and gone(s[\"runner\"], s[\"runner_born\"])",
+  "new": "        orphan = False",
+  "test": "Flow.test_a_killed_runner_is_found_and_its_delegate_is_stopped"
+ },
+ {
+  "name": "cancel-race",
+  "file": "mandate/runner.py",
+  "old": "            if not mine(events):  # canceled before",
+  "new": "            if False:  # canceled before",
+  "test": "Flow.test_cancel_between_send_and_start_never_delivers_the_task"
+ },
+ {
+  "name": "late-reply",
+  "file": "mandate/runner.py",
+  "old": "        if not mine(events):\n            return 1, view(tid, events)  # canceled or settled",
+  "new": "        if False:\n            return 1, view(tid, events)  # canceled or settled",
+  "test": "Flow.test_a_reply_that_arrives_after_cancel_is_not_recorded"
+ },
+ {
+  "name": "word-forms-ko",
+  "file": "mandate/contract.py",
+  "old": "보내|보냈|보낸|보낼|",
+  "new": "보내|",
+  "test": "Contract.test_no_answer_of_an_agent_and_no_task_text_can_approve_an_action"
+ }
+]
